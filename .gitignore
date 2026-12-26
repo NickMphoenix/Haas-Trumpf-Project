@@ -1,0 +1,15 @@
+# Firmware and memory images are Trumpf's copyright: never commit them.
+*.bin
+*.BIN
+*.hex
+*.HEX
+*.rom
+*.lst
+dumps/
+firmware/
+
+# Generated
+tools/disasm/mame/d78k
+*.json
+__pycache__/
+logs/

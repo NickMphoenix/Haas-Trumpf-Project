@@ -1,0 +1,552 @@
+Firmware,Address,Name,Bytes,Callers,Calls,What it does,Source
+CB1 cb22934,024Dh,RESET_entry,149,0,sub_02E2,"Reset entry: CPU and port setup, then boot tests",hand
+CB1 cb22934,02E2h,sub_02E2,283,1,callt_0788 callt_0837 callt_08FD sub_04DB sub_067D sub_068C,"SFR P9,PM9",auto
+CB1 cb22934,03FDh,sub_03FD,222,1,ROM_checksum_test callt_080A callt_0837 callt_08FD sub_04DB sub_0534,"text: ""Checksum generation disabled !!""",auto
+CB1 cb22934,04DBh,sub_04DB,86,2,callt_080A callt_0837 callt_08FD sub_0534 sub_0653 sub_067D,Print boot test result OK!/failed!,hand
+CB1 cb22934,0534h,sub_0534,92,2,callt_0837 callt_0E43,Print boot banner,hand
+CB1 cb22934,0596h,sub_0596,68,1,,leaf helper,auto
+CB1 cb22934,05DAh,sub_05DA,28,2,callt_0837 sub_0596,RAM FBF3h,auto
+CB1 cb22934,05F6h,sub_05F6,38,1,sub_061C,helper; calls sub_061C,auto
+CB1 cb22934,061Ch,sub_061C,27,1,,leaf helper,auto
+CB1 cb22934,0637h,sub_0637,28,3,callt_0837 sub_05F6,RAM FBF3h,auto
+CB1 cb22934,0653h,sub_0653,32,10,callt_08FD sub_0673,"helper; calls callt_08FD, sub_0673",auto
+CB1 cb22934,0673h,sub_0673,10,5,,leaf helper,auto
+CB1 cb22934,067Dh,sub_067D,15,12,sub_0673,helper; calls sub_0673,auto
+CB1 cb22934,068Ch,sub_068C,2,2,,HAAS-Bus presence check,hand
+CB1 cb22934,068Eh,sub_068E,73,1,sub_067D,"SFR P9,TXS",auto
+CB1 cb22934,06D7h,sub_06D7,117,2,,leaf helper,auto
+CB1 cb22934,0752h,sub_0752,15,1,,leaf helper,auto
+CB1 cb22934,0761h,sub_0761,10,3,callt_0837,helper; calls callt_0837,auto
+CB1 cb22934,076Bh,sub_076B,18,2,,leaf helper,auto
+CB1 cb22934,077Dh,int_077D,11,0,sub_66A7,Trap for unexpected interrupts,hand
+CB1 cb22934,0788h,callt_0788,130,1,callt_08FD sub_067D,CALLT 40h: early hardware setup,hand
+CB1 cb22934,080Ah,callt_080A,45,21,,CALLT 42h: read console key,hand
+CB1 cb22934,0837h,callt_0837,19,29,,CALLT 44h: print length-prefixed string at VP,hand
+CB1 cb22934,084Ah,sub_084A,87,1,sub_067D sub_0CDD,"SFR TXS; RAM FBA2h, FBF0h, FBF2h",auto
+CB1 cb22934,08A1h,callt_08A1,37,0,,leaf helper,auto
+CB1 cb22934,08D9h,sub_08D9,36,1,,SFR P3,auto
+CB1 cb22934,08FDh,callt_08FD,686,26,sub_067D sub_084A sub_0CCB sub_0CDD,CALLT 48h: print character / line end,hand
+CB1 cb22934,0BAEh,int_0BAE,200,0,sub_067D sub_0CCB sub_0CDD,Serial receive interrupt,hand
+CB1 cb22934,0C76h,int_0C76,66,0,sub_0CDD,Serial transmit interrupt,hand
+CB1 cb22934,0CB8h,int_0CB8,19,0,,Serial error interrupt,hand
+CB1 cb22934,0CCBh,sub_0CCB,18,2,,SFR TXS,auto
+CB1 cb22934,0CDDh,sub_0CDD,12,4,,leaf helper,auto
+CB1 cb22934,0CE9h,callt_0CE9,338,1,callt_0E43 callt_1056 callt_107A sub_13C6,"text: ""-> No HAAS-Bus connected!""; SFR P0,PM0; RAM FBA6h",auto
+CB1 cb22934,0E43h,callt_0E43,192,9,sub_1345 sub_1464 sub_1537 sub_15BE,RAM FBA6h,auto
+CB1 cb22934,0F08h,callt_0F08,329,5,callt_0E43 sub_13C6 sub_1464 sub_1537 sub_15BE sub_15FB,RAM FBA6h,auto
+CB1 cb22934,1054h,ptr_1054,2,0,,leaf helper,auto
+CB1 cb22934,1056h,callt_1056,36,3,sub_10C6 sub_11CE sub_12BA,"helper; calls sub_10C6, sub_11CE, sub_12BA",auto
+CB1 cb22934,107Ah,callt_107A,63,2,sub_10C6 sub_11CE sub_12BA,"helper; calls sub_10C6, sub_11CE, sub_12BA",auto
+CB1 cb22934,10B9h,ptr_10B9,13,0,callt_1056 sub_66A7,"helper; calls callt_1056, sub_66A7",auto
+CB1 cb22934,10C6h,sub_10C6,256,2,callt_0E43 callt_0F08 callt_1056 sub_1345 sub_13C6 sub_1464,RAM FBA6h,auto
+CB1 cb22934,11CEh,sub_11CE,231,2,sub_13C6 sub_1464 sub_1537 sub_15BE sub_15FB,RAM FBA6h,auto
+CB1 cb22934,12BAh,sub_12BA,134,2,callt_0E43 sub_13C6 sub_1464 sub_1537 sub_15BE sub_15FB,RAM FBA6h,auto
+CB1 cb22934,1345h,sub_1345,129,3,sub_15BE sub_15FB,RAM FBA6h,auto
+CB1 cb22934,13C6h,sub_13C6,155,5,sub_1345 sub_1464 sub_1537 sub_155F sub_1646 sub_66A7,"SFR TXS; RAM FBA6h, FBA8h",auto
+CB1 cb22934,1464h,sub_1464,206,6,sub_155F sub_1646,"SFR P0,PM0",auto
+CB1 cb22934,1535h,ptr_1535,2,0,,leaf helper,auto
+CB1 cb22934,1537h,sub_1537,40,6,,"SFR P0,PM0",auto
+CB1 cb22934,155Fh,sub_155F,95,2,,"SFR P0,PM0",auto
+CB1 cb22934,15BEh,sub_15BE,61,6,,"SFR P0,PM0",auto
+CB1 cb22934,15FBh,sub_15FB,75,4,,"SFR P0,PM0",auto
+CB1 cb22934,1646h,sub_1646,30,2,,SFR P0,auto
+CB1 cb22934,1664h,callt_1664,27,1,callt_16B0,helper; calls callt_16B0,auto
+CB1 cb22934,167Fh,callt_167F,45,1,,SFR ADM,auto
+CB1 cb22934,16ACh,callt_16AC,2,0,,leaf helper,auto
+CB1 cb22934,16AEh,callt_16AE,2,0,,leaf helper,auto
+CB1 cb22934,16B0h,callt_16B0,55,2,,RAM FC3Eh,auto
+CB1 cb22934,16E7h,int_16E7,138,0,,A/D conversion done interrupt,hand
+CB1 cb22934,1768h,sub_1768,111,1,sub_17D9 sub_1E08,"text: ""Ã°ÃÃ¼Â¯""; RAM EF00h, FBB4h, FCC2h, FCCCh",auto
+CB1 cb22934,17D9h,sub_17D9,183,9,sub_189F sub_18AB,"helper; calls sub_189F, sub_18AB",auto
+CB1 cb22934,189Fh,sub_189F,12,1,,leaf helper,auto
+CB1 cb22934,18ABh,sub_18AB,8,1,,leaf helper,auto
+CB1 cb22934,18B3h,sub_18B3,73,1,,leaf helper,auto
+CB1 cb22934,18FFh,sub_18FF,126,0,sub_18B3 sub_1B61 sub_1D9B,"text: ""Ã°ÃÃ¼Â¯""; SFR P0,P7; RAM EF00h, FBB4h, FCCCh",auto
+CB1 cb22934,1980h,ptr_1980,303,0,callt_0837 callt_D97B sub_05DA sub_17D9 sub_1AC7 sub_1B71,"RAM FBB4h, FCC2h, FCC9h",auto
+CB1 cb22934,1AC7h,sub_1AC7,154,1,callt_0F08 sub_067D sub_1E08 sub_E8E7,"RAM EF04h, FBA8h, FBB4h, FCC4h",auto
+CB1 cb22934,1B61h,sub_1B61,16,1,sub_17D9 sub_6883,"helper; calls sub_17D9, sub_6883",auto
+CB1 cb22934,1B71h,sub_1B71,67,1,,leaf helper,auto
+CB1 cb22934,1BB7h,ptr_1BB7,47,0,,leaf helper,auto
+CB1 cb22934,1BE6h,ptr_1BE6,2,0,,leaf helper,auto
+CB1 cb22934,1BE8h,sub_1BE8,122,1,,"RAM FCC9h, FCCAh",auto
+CB1 cb22934,1C6Eh,ptr_1C6E,40,0,sub_17D9,RAM FCCDh,auto
+CB1 cb22934,1C96h,ptr_1C96,16,0,sub_1E08,helper; calls sub_1E08,auto
+CB1 cb22934,1CA6h,sub_1CA6,183,1,sub_1F5C,"SFR PRM; RAM FBB0h, FBB1h, FBB2h",auto
+CB1 cb22934,1D61h,ptr_1D61,58,0,,leaf helper,auto
+CB1 cb22934,1D9Bh,sub_1D9B,107,4,,"text: ""(Handbuch beachten!)'Flash lamp""; RAM FBAFh, FBB1h",auto
+CB1 cb22934,1E08h,sub_1E08,93,13,sub_1E65 sub_1EF7,"RAM FBB0h, FBB1h",auto
+CB1 cb22934,1E65h,sub_1E65,116,1,sub_1ED9,"RAM FBAEh, FBAFh, FBB0h",auto
+CB1 cb22934,1ED9h,sub_1ED9,30,1,sub_66A7,"text: ""(Handbuch beachten!)'Flash lamp""",auto
+CB1 cb22934,1EF7h,sub_1EF7,101,1,,RAM FBAFh,auto
+CB1 cb22934,1F5Ch,sub_1F5C,43,1,,RAM FBAEh,auto
+CB1 cb22934,1F87h,ptr_1F87,233,0,sub_66A7,"SFR TM1; RAM FBB1h, FBB2h",auto
+CB1 cb22934,206Eh,callt_206E,91,1,sub_24F1 sub_2574 sub_25C4 sub_2685,"helper; calls sub_24F1, sub_2574, sub_25C4",auto
+CB1 cb22934,20C9h,callt_20C9,2,0,,leaf helper,auto
+CB1 cb22934,20CBh,callt_20CB,492,1,sub_24F1 sub_2658,"RAM FBB5h, FBB6h, FBB7h",auto
+CB1 cb22934,22B7h,callt_22B7,27,0,sub_24F1,helper; calls sub_24F1,auto
+CB1 cb22934,22D2h,callt_22D2,543,2,sub_24F1 sub_2535 sub_2574 sub_25C4 sub_2658 sub_26DB,"RAM FBB5h, FBB6h, FBB7h",auto
+CB1 cb22934,24F1h,sub_24F1,68,10,,leaf helper,auto
+CB1 cb22934,2535h,sub_2535,63,5,sub_0673 sub_66A7,"helper; calls sub_0673, sub_66A7",auto
+CB1 cb22934,2574h,sub_2574,80,2,sub_24F1 sub_2535 sub_2658,"helper; calls sub_24F1, sub_2535, sub_2658",auto
+CB1 cb22934,25C4h,sub_25C4,74,2,sub_24F1 sub_2535 sub_2658,"helper; calls sub_24F1, sub_2535, sub_2658",auto
+CB1 cb22934,260Eh,sub_260E,74,1,sub_24F1 sub_2535 sub_2658,"helper; calls sub_24F1, sub_2535, sub_2658",auto
+CB1 cb22934,2658h,sub_2658,45,6,sub_24F1,RAM FBB7h,auto
+CB1 cb22934,2685h,sub_2685,86,1,sub_24F1 sub_2535 sub_2658,"helper; calls sub_24F1, sub_2535, sub_2658",auto
+CB1 cb22934,26DBh,sub_26DB,994,1,sub_24F1 sub_260E,"helper; calls sub_24F1, sub_260E",auto
+CB1 cb22934,2A81h,ptr_2A81,14,0,,SFR PM0,auto
+CB1 cb22934,2A95h,sub_2A95,287,1,callt_0E43,CAN controller setup,hand
+CB1 cb22934,2BBAh,sub_2BBA,148,2,,"RAM FBA9h, FE34h",auto
+CB1 cb22934,2C4Dh,sub_2C4D,20,2,sub_2C61,RAM FE32h,auto
+CB1 cb22934,2C61h,sub_2C61,35,1,,RAM FBA9h,auto
+CB1 cb22934,2C84h,ptr_2C84,41,0,,RAM FBA9h,auto
+CB1 cb22934,2CAEh,ptr_2CAE,151,0,sub_2D52 sub_2D54,"text: ""TempÂrature ambiante""; SFR P2; RAM FBA9h, FBABh, FE32h",auto
+CB1 cb22934,2D52h,sub_2D52,2,1,,leaf helper,auto
+CB1 cb22934,2D54h,sub_2D54,193,1,callt_080A callt_0837 callt_08FD sub_0653 sub_17D9 sub_3278,"RAM FBA8h, FC01h",auto
+CB1 cb22934,3278h,sub_3278,522,1,callt_080A callt_0837 callt_08FD callt_0E43 callt_0F08 sub_0653,"text: ""Ã¯B: ELOffTime:    Minuten bis zum Abschalten der""; RAM EF1Ah, FC01h",auto
+CB1 cb22934,35B1h,sub_35B1,446,1,callt_080A callt_0837 callt_0E43 callt_0F08 sub_0637 sub_0653,"text: ""- - -  1.8  EEPROM EDITOR, I - - -""; RAM DA1Fh, FBA6h",auto
+CB1 cb22934,384Dh,sub_384D,160,1,callt_080A callt_0837 callt_08FD sub_0637 sub_4563 sub_63BA,"text: ""<ENTER> zum Menue""; SFR RXB",auto
+CB1 cb22934,3A2Ch,sub_3A2C,289,1,callt_080A callt_0837 callt_08FD sub_0653 sub_3BD3 sub_3CD7,"text: ""Ã¿aÃÃ""; SFR P0,PM0,PM3",auto
+CB1 cb22934,3BD3h,sub_3BD3,61,1,callt_080A callt_0837 callt_08FD sub_4563 sub_4574,"text: ""<ENTER> zum Menue""",auto
+CB1 cb22934,3CD7h,sub_3CD7,275,2,callt_080A callt_0837 callt_08FD sub_4541 sub_4574 sub_76EE,"text: ""Ausgangssignal:""; SFR P8,PM8",auto
+CB1 cb22934,3EB0h,sub_3EB0,426,2,callt_080A callt_0837 callt_08FD sub_05DA sub_0761 sub_4574,"text: ""LOW""; RAM FC01h",auto
+CB1 cb22934,4102h,sub_4102,114,2,callt_080A callt_0837 callt_08FD sub_0653,RAM FC01h,auto
+CB1 cb22934,41EAh,sub_41EA,60,1,callt_080A callt_0837 sub_0653 sub_4226 sub_4563,"helper; calls callt_080A, callt_0837, sub_0653",auto
+CB1 cb22934,4226h,sub_4226,88,1,callt_080A callt_0837 callt_08FD sub_067D sub_2BBA sub_4563,"text: ""Weiter mit <RETURN>9- - - - - - -   H A A S""",auto
+CB1 cb22934,4349h,sub_4349,142,1,callt_080A callt_08FD sub_0761 sub_076B sub_43D7 sub_4574,SFR RXB,auto
+CB1 cb22934,43D7h,sub_43D7,86,1,callt_0837 sub_076B sub_4574,"helper; calls callt_0837, sub_076B, sub_4574",auto
+CB1 cb22934,442Dh,sub_442D,139,1,callt_080A callt_08FD sub_0653 sub_06D7 sub_0761 sub_44BE,RAM FBE4h,auto
+CB1 cb22934,44BEh,sub_44BE,73,1,callt_0837 sub_0752 sub_4574,"helper; calls callt_0837, sub_0752, sub_4574",auto
+CB1 cb22934,4507h,sub_4507,15,1,,leaf helper,auto
+CB1 cb22934,4516h,sub_4516,43,1,callt_0837 sub_4507,RAM FBF3h,auto
+CB1 cb22934,4541h,sub_4541,34,1,sub_0673,RAM FC01h,auto
+CB1 cb22934,4563h,sub_4563,17,14,callt_08FD sub_4574,"helper; calls callt_08FD, sub_4574",auto
+CB1 cb22934,4574h,sub_4574,10,9,callt_08FD,helper; calls callt_08FD,auto
+CB1 cb22934,457Eh,INTP5_PULS_SCH_handler,95,0,sub_1E08 sub_E8AD,"INTP5 PULS_SCH edge: pedal start, debounce timer (fixed values)",hand
+CB1 cb22934,45DDh,INTP6_PS_START_handler,112,0,sub_690C sub_E8AD,"INTP6 PS_START edge: arms debounce, loads parameter set if SB set number changed",hand
+CB1 cb22934,464Dh,int_464D,378,0,callt_D97B sub_1D9B sub_1E08 sub_66E4 sub_682D sub_6834,"Periodic tick: debounced start, set check, 10-step interlock chain, calls download",hand
+CB1 cb22934,47CAh,int_47CA,64,0,sub_0673 sub_66E4 sub_75D5,"Interrupt 02h: raises EF20h, logs to battery RAM, sets SB port (power fail?)",hand
+CB1 cb22934,480Ah,ptr_480A,43,0,sub_1E08,helper; calls sub_1E08,auto
+CB1 cb22934,483Bh,ptr_483B,212,0,,SFR P2,auto
+CB1 cb22934,5CFCh,sub_5CFC,263,1,callt_080A callt_0837 callt_08FD sub_0653 sub_3CD7 sub_3EB0,"helper; calls callt_080A, callt_0837, callt_08FD",auto
+CB1 cb22934,5E31h,sub_5E31,50,1,callt_080A callt_0837 callt_08FD sub_4563,"text: ""<ENTER> zum Menue""",auto
+CB1 cb22934,5E9Ah,sub_5E9A,84,1,callt_080A callt_0837 callt_08FD callt_20CB callt_22D2 sub_4563,"text: ""<ENTER> zum Menue""",auto
+CB1 cb22934,5F76h,sub_5F76,105,1,callt_080A callt_0837 callt_08FD sub_4563 sub_656E,"text: ""<ENTER> zum Menue""; SFR RXB",auto
+CB1 cb22934,6018h,sub_6018,63,1,callt_080A callt_0837 callt_08FD sub_067D sub_4563 sub_67C7,"text: ""<ENTER> zum Menue""",auto
+CB1 cb22934,608Eh,sub_608E,52,1,callt_080A callt_0837 callt_08FD sub_4563 sub_67F0 sub_67F9,"text: ""<ENTER> zum Menue""",auto
+CB1 cb22934,60C2h,sub_60C2,108,2,sub_76EE,"SFR P0,P3,P8,P9,PM0",auto
+CB1 cb22934,612Eh,sub_612E,614,1,callt_1664 callt_16B0 callt_206E callt_22D2 callt_D91B sub_1768,"User hardware test: probes SJA1000, sets FBA9h, checks battery RAM",hand
+CB1 cb22934,639Ah,sub_639A,32,1,,SFR P8; RAM EF02h,auto
+CB1 cb22934,63BAh,sub_63BA,318,2,callt_0CE9 callt_0E43,EEPROM checksum test,hand
+CB1 cb22934,64F3h,sub_64F3,123,1,callt_0F08 callt_107A,RAM FBA8h,auto
+CB1 cb22934,656Eh,sub_656E,166,1,sub_68AC sub_690C sub_6A58 sub_BCE0,"RAM EF3Ah, EF50h, EF51h, EFA0h",auto
+CB1 cb22934,6614h,sub_6614,119,2,sub_17D9,Return pending fault code,hand
+CB1 cb22934,66A7h,sub_66A7,61,9,callt_D97B sub_17D9 sub_66E4 sub_6730,RAM EF2Eh; raises faults,auto
+CB1 cb22934,66E4h,sub_66E4,76,14,callt_D97B,"Raise fault: code RP0, info RP1; logs to battery RAM",hand
+CB1 cb22934,6730h,sub_6730,84,1,callt_0837 callt_08FD sub_0637 sub_6614,"text: ""SYSTEMFEHLER:  Fehlercode:""",auto
+CB1 cb22934,6784h,ROM_checksum_test,67,1,,"ROM checksum test, raises C010h",hand
+CB1 cb22934,67C7h,sub_67C7,21,3,sub_67F9 sub_6802 sub_76EE,"helper; calls sub_67F9, sub_6802, sub_76EE",auto
+CB1 cb22934,67DCh,sub_67DC,20,2,sub_67F9 sub_6802 sub_76EE,"helper; calls sub_67F9, sub_6802, sub_76EE",auto
+CB1 cb22934,67F0h,sub_67F0,9,2,sub_76EE,helper; calls sub_76EE,auto
+CB1 cb22934,67F9h,sub_67F9,9,3,sub_76EE,helper; calls sub_76EE,auto
+CB1 cb22934,6802h,sub_6802,32,2,,RAM EF05h,auto
+CB1 cb22934,6822h,int_6822,11,0,sub_67F0,"Interrupt 18h: masks itself, sets FE3Dh.1, SB output update",hand
+CB1 cb22934,682Dh,sub_682D,7,3,,leaf helper,auto
+CB1 cb22934,6834h,sub_6834,4,5,,leaf helper,auto
+CB1 cb22934,6838h,sub_6838,42,0,sub_1D9B sub_1E08 sub_66E4,raises faults,auto
+CB1 cb22934,6862h,sub_6862,33,1,sub_1E08 sub_B7A4,"helper; calls sub_1E08, sub_B7A4",auto
+CB1 cb22934,6883h,sub_6883,4,1,,leaf helper,auto
+CB1 cb22934,6887h,sub_6887,4,1,,leaf helper,auto
+CB1 cb22934,688Bh,sub_688B,20,1,sub_D698 sub_D72F sub_D7A4,"helper; calls sub_D698, sub_D72F, sub_D7A4",auto
+CB1 cb22934,689Fh,sub_689F,13,0,,leaf helper,auto
+CB1 cb22934,68ACh,sub_68AC,32,3,,Compute battery-RAM parameter-store checksum (F0A4h-F6FFh) into F0A1h,hand
+CB1 cb22934,68CCh,sub_68CC,35,2,,Verify battery-RAM parameter-store checksum,hand
+CB1 cb22934,68EFh,sub_68EF,29,3,,Check set number against limits FCDCh/FCDDh,hand
+CB1 cb22934,690Ch,sub_690C,329,3,sub_682D sub_6834 sub_688B sub_68EF sub_6A92 sub_702A,Load parameter set n into working records FCDEh/FCE8h/FCF2h/FD03h,hand
+CB1 cb22934,6A58h,sub_6A58,58,1,sub_66E4 sub_68AC sub_68CC sub_68EF,"RAM F0A3h, FCDBh; raises faults",auto
+CB1 cb22934,6A92h,sub_6A92,123,1,,"RAM F0A0h, FCDBh",auto
+CB1 cb22934,6B07h,sub_6B07,254,3,sub_2BBA sub_66E4,Send CAN frame from TX table 6AD7h,hand
+CB1 cb22934,6C1Ah,ptr_6C1A,11,0,sub_17D9 sub_773A,"helper; calls sub_17D9, sub_773A",auto
+CB1 cb22934,6C25h,ptr_6C25,132,0,callt_D97B sub_66E4 sub_B7A4 sub_E67A,"RAM FBDDh, FDEFh; raises faults",auto
+CB1 cb22934,6CA9h,ptr_6CA9,8,0,sub_6887,helper; calls sub_6887,auto
+CB1 cb22934,6CB1h,ptr_6CB1,4,0,sub_67C7,helper; calls sub_67C7,auto
+CB1 cb22934,6CB5h,ptr_6CB5,13,0,sub_67DC,helper; calls sub_67DC,auto
+CB1 cb22934,6CC1h,ptr_6CC1,69,0,sub_66E4,raises faults,auto
+CB1 cb22934,6D09h,ptr_6D09,7,0,callt_D97B,helper; calls callt_D97B,auto
+CB1 cb22934,6D10h,ptr_6D10,7,0,callt_D97B,helper; calls callt_D97B,auto
+CB1 cb22934,6D17h,ptr_6D17,73,0,callt_D97B sub_B7A4,RAM FD70h,auto
+CB1 cb22934,6D5Bh,ptr_6D5B,79,0,callt_D97B,helper; calls callt_D97B,auto
+CB1 cb22934,6DB3h,ptr_6DB3,3,0,,leaf helper,auto
+CB1 cb22934,6DB6h,ptr_6DB6,13,0,,RAM EFA8h,auto
+CB1 cb22934,6DC3h,ptr_6DC3,21,0,sub_702A,RAM EFAAh,auto
+CB1 cb22934,6DD8h,ptr_6DD8,13,0,,RAM EFACh,auto
+CB1 cb22934,6DE5h,ptr_6DE5,13,0,,RAM EFAEh,auto
+CB1 cb22934,6DF2h,ptr_6DF2,13,0,,RAM EFB0h,auto
+CB1 cb22934,6DFFh,ptr_6DFF,13,0,,RAM EFB2h,auto
+CB1 cb22934,6E0Ch,ptr_6E0C,13,0,,RAM EFB4h,auto
+CB1 cb22934,6E19h,ptr_6E19,16,0,,RAM EFB6h,auto
+CB1 cb22934,6E2Ch,ptr_6E2C,21,0,callt_D91B,helper; calls callt_D91B,auto
+CB1 cb22934,6E3Fh,ptr_6E3F,18,0,,RAM FCE4h,auto
+CB1 cb22934,6E55h,ptr_6E55,13,0,callt_D91B,helper; calls callt_D91B,auto
+CB1 cb22934,6E65h,ptr_6E65,27,0,callt_08FD callt_D931 sub_03FD,SFR P9,auto
+CB1 cb22934,6E82h,ptr_6E82,19,0,,RAM FD38h,auto
+CB1 cb22934,6E95h,ptr_6E95,35,0,sub_B7A4,"RAM FDC6h, FDCAh",auto
+CB1 cb22934,6EB8h,ptr_6EB8,35,0,sub_B7A4,"RAM FDD0h, FDD4h",auto
+CB1 cb22934,6EDBh,ptr_6EDB,35,0,sub_B7A4,"RAM FDDAh, FDDEh",auto
+CB1 cb22934,6EFEh,ptr_6EFE,30,0,sub_D336,"RAM FD48h, FD4Ah, FD4Ch",auto
+CB1 cb22934,6F1Ch,ptr_6F1C,11,0,,RAM EFC3h,auto
+CB1 cb22934,6F2Ch,ptr_6F2C,15,0,,leaf helper,auto
+CB1 cb22934,6F3Dh,ptr_6F3D,20,0,,RAM EFC9h,auto
+CB1 cb22934,6F56h,ptr_6F56,8,0,callt_D91B,helper; calls callt_D91B,auto
+CB1 cb22934,6F62h,ptr_6F62,16,0,,leaf helper,auto
+CB1 cb22934,6F72h,ptr_6F72,13,0,callt_D91B sub_08D9,"helper; calls callt_D91B, sub_08D9",auto
+CB1 cb22934,6F7Fh,ptr_6F7F,11,0,,RAM EFDBh,auto
+CB1 cb22934,6F8Ah,ptr_6F8A,11,0,,RAM EFCDh,auto
+CB1 cb22934,6F95h,ptr_6F95,20,0,callt_D91B,RAM EFCFh,auto
+CB1 cb22934,6FABh,ptr_6FAB,5,0,,RAM EFA6h,auto
+CB1 cb22934,6FB0h,ptr_6FB0,11,0,,RAM EFC1h,auto
+CB1 cb22934,6FBBh,ptr_6FBB,41,0,,"RAM EF35h, FD52h, FD56h, FD58h",auto
+CB1 cb22934,6FE4h,ptr_6FE4,34,0,sub_6B07,"RAM EF2Fh, F003h, FC11h",auto
+CB1 cb22934,7006h,ptr_7006,5,0,,RAM EF30h,auto
+CB1 cb22934,700Bh,ptr_700B,17,0,,leaf helper,auto
+CB1 cb22934,701Ch,sub_701C,1,1,,leaf helper,auto
+CB1 cb22934,701Dh,ptr_701D,13,0,,leaf helper,auto
+CB1 cb22934,702Ah,sub_702A,291,2,sub_D336,"RAM EFAAh, EFB9h",auto
+CB1 cb22934,714Dh,sub_714D,74,1,,"RAM EF0Ah, EF0Bh",auto
+CB1 cb22934,7197h,sub_7197,47,1,,RAM EF0Ch,auto
+CB1 cb22934,71C6h,sub_71C6,183,1,sub_D322 sub_D564 sub_D5AB sub_D5D1,"helper; calls sub_D322, sub_D564, sub_D5AB",auto
+CB1 cb22934,7282h,ptr_7282,73,0,callt_D97B callt_D9C5 sub_2C4D sub_66E4,RAM FBE2h; raises faults,auto
+CB1 cb22934,72CBh,int_72CB,119,0,callt_D931 callt_D9C5 sub_701C,CAN receive ring dispatcher (tables 6B0Fh/6B49h),hand
+CB1 cb22934,7342h,ptr_7342,16,0,sub_1E08,RAM FDFBh,auto
+CB1 cb22934,7352h,ptr_7352,21,0,,leaf helper,auto
+CB1 cb22934,7367h,ptr_7367,43,0,callt_D97B,"RAM EF01h, EF34h",auto
+CB1 cb22934,7394h,ptr_7394,110,0,,leaf helper,auto
+CB1 cb22934,740Dh,ptr_740D,149,0,callt_D97B sub_66E4 sub_682D sub_6834 sub_B7A4 sub_E8AD,"SFR P2; RAM EFA0h, FBDDh, FDEEh; raises faults",auto
+CB1 cb22934,74A2h,sub_74A2,5,0,,leaf helper,auto
+CB1 cb22934,74A7h,ptr_74A7,65,0,sub_1E08 sub_66E4,"text: ""-> No HAAS-Bus connected!""; RAM FBDDh; raises faults",auto
+CB1 cb22934,74E8h,ptr_74E8,23,0,callt_167F,helper; calls callt_167F,auto
+CB1 cb22934,7501h,ptr_7501,91,0,sub_66E4,RAM FD5Dh; raises faults,auto
+CB1 cb22934,755Ch,ptr_755C,40,0,sub_6B07,RAM FC11h,auto
+CB1 cb22934,7584h,ptr_7584,81,0,sub_6B07,"RAM FC11h, FC12h, FC13h, FC15h",auto
+CB1 cb22934,75D5h,sub_75D5,281,1,sub_76EE sub_77EA sub_7810 sub_B7A4 sub_E8F3,SB port write,hand
+CB1 cb22934,76EEh,sub_76EE,64,10,,SB output update,hand
+CB1 cb22934,772Eh,sub_772E,12,1,sub_1E08,helper; calls sub_1E08,auto
+CB1 cb22934,773Ah,sub_773A,28,1,sub_76EE sub_772E,"helper; calls sub_76EE, sub_772E",auto
+CB1 cb22934,7756h,sub_7756,148,0,sub_1D9B sub_1E08 sub_66E4 sub_6834 sub_76EE,Raise EE10h pulsing stopped,hand
+CB1 cb22934,77EAh,sub_77EA,38,1,,leaf helper,auto
+CB1 cb22934,7810h,sub_7810,462,3,,Read interlock/status inputs into FExxh flags,hand
+CB1 cb22934,7DFDh,ptr_7DFD,3235,0,,leaf helper,auto
+CLVK2021 bank 0,0279h,RESET_entry,272,0,sub_0389,Reset entry (kernel),hand
+CLVK2021 bank 0,0389h,sub_0389,551,1,ROM_checksum_test callt_08E1 callt_0963 callt_0990 callt_0A56 sub_05B0,"Boot tests: serial, ports, ROM, EEPROM, user hardware",hand
+CLVK2021 bank 0,05B0h,sub_05B0,102,1,callt_0963 callt_0990 callt_0A56 sub_061C sub_0785 sub_07AF,"text: ""failed!""; SFR P8; RAM FB00h",auto
+CLVK2021 bank 0,061Ch,sub_061C,46,2,callt_0990,"text: ""CLVK2021""",auto
+CLVK2021 bank 0,064Ah,sub_064A,54,2,sub_4373,SFR P8,auto
+CLVK2021 bank 0,0680h,sub_0680,72,0,sub_BD53,SFR P8,auto
+CLVK2021 bank 0,06C8h,sub_06C8,68,2,,leaf helper,auto
+CLVK2021 bank 0,070Ch,sub_070C,28,1,callt_0990 sub_06C8,RAM FC1Dh,auto
+CLVK2021 bank 0,0728h,sub_0728,38,2,sub_074E,helper; calls sub_074E,auto
+CLVK2021 bank 0,074Eh,sub_074E,27,1,,leaf helper,auto
+CLVK2021 bank 0,0769h,sub_0769,28,5,callt_0990 sub_0728,RAM FC1Dh,auto
+CLVK2021 bank 0,0785h,sub_0785,32,15,callt_0A56 sub_07A5,"helper; calls callt_0A56, sub_07A5",auto
+CLVK2021 bank 0,07A5h,sub_07A5,10,4,,leaf helper,auto
+CLVK2021 bank 0,07AFh,sub_07AF,15,10,sub_07A5,helper; calls sub_07A5,auto
+CLVK2021 bank 0,07BEh,sub_07BE,14,2,,SFR P9,auto
+CLVK2021 bank 0,07CCh,sub_07CC,14,3,,SFR P9,auto
+CLVK2021 bank 0,07DAh,sub_07DA,65,1,sub_07AF,SFR P9,auto
+CLVK2021 bank 0,081Bh,sub_081B,117,2,,leaf helper,auto
+CLVK2021 bank 0,0896h,sub_0896,15,1,,leaf helper,auto
+CLVK2021 bank 0,08A5h,sub_08A5,10,3,callt_0990,helper; calls callt_0990,auto
+CLVK2021 bank 0,08AFh,sub_08AF,18,2,,leaf helper,auto
+CLVK2021 bank 0,08C1h,sub_08C1,22,21,callt_0A56 sub_08D7,"helper; calls callt_0A56, sub_08D7",auto
+CLVK2021 bank 0,08D7h,sub_08D7,10,26,callt_0A56,helper; calls callt_0A56,auto
+CLVK2021 bank 0,08E1h,callt_08E1,130,1,callt_0A56 sub_07AF,"SFR ASIM,BRG,BRGM,RXB,TXS; RAM FC00h, FC02h, FC04h, FC0Eh",auto
+CLVK2021 bank 0,0963h,callt_0963,45,31,,RAM FC0Fh,auto
+CLVK2021 bank 0,0990h,callt_0990,19,41,,leaf helper,auto
+CLVK2021 bank 0,09A3h,sub_09A3,87,1,sub_07AF sub_0E36,"SFR TXS; RAM FC02h, FC1Ah, FC1Ch",auto
+CLVK2021 bank 0,09FAh,callt_09FA,73,0,,leaf helper,auto
+CLVK2021 bank 0,0A56h,callt_0A56,686,32,sub_07AF sub_09A3 sub_0E24 sub_0E36,"RAM FC00h, FC02h, FC04h",auto
+CLVK2021 bank 0,0D07h,int_0D07,200,0,sub_07AF sub_0E24 sub_0E36,Serial receive interrupt,hand
+CLVK2021 bank 0,0DCFh,int_0DCF,66,0,sub_0E36,Serial transmit interrupt,hand
+CLVK2021 bank 0,0E11h,int_0E11,19,0,,Serial error interrupt,hand
+CLVK2021 bank 0,0E24h,sub_0E24,18,2,,SFR TXS,auto
+CLVK2021 bank 0,0E36h,sub_0E36,12,4,,leaf helper,auto
+CLVK2021 bank 0,0E42h,callt_0E42,288,1,callt_0F70 callt_11BA callt_11DE sub_1533 sub_17BD,"SFR P0,PM0; RAM FC0Bh",auto
+CLVK2021 bank 0,0F70h,callt_0F70,219,10,sub_14B2 sub_15D1 sub_1690 sub_1717 sub_17BD,RAM FC0Bh,auto
+CLVK2021 bank 0,1050h,callt_1050,357,8,callt_0F70 sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,RAM FC0Bh,auto
+CLVK2021 bank 0,11B8h,ptr_11B8,2,0,,leaf helper,auto
+CLVK2021 bank 0,11BAh,callt_11BA,36,4,sub_122A sub_133B sub_1427,"helper; calls sub_122A, sub_133B, sub_1427",auto
+CLVK2021 bank 0,11DEh,callt_11DE,54,4,sub_122A sub_133B sub_1427,"helper; calls sub_122A, sub_133B, sub_1427",auto
+CLVK2021 bank 0,1216h,ptr_1216,20,0,callt_11BA sub_2A61,"helper; calls callt_11BA, sub_2A61",auto
+CLVK2021 bank 0,122Ah,sub_122A,265,2,callt_0F70 callt_1050 callt_11BA sub_14B2 sub_1533 sub_15D1,RAM FC0Bh,auto
+CLVK2021 bank 0,133Bh,sub_133B,231,2,sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,RAM FC0Bh,auto
+CLVK2021 bank 0,1427h,sub_1427,134,2,callt_0F70 sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,RAM FC0Bh,auto
+CLVK2021 bank 0,14B2h,sub_14B2,129,3,sub_1717 sub_1754,RAM FC0Bh,auto
+CLVK2021 bank 0,1533h,sub_1533,155,5,sub_14B2 sub_15D1 sub_1690 sub_16B8 sub_179F sub_2A61,"SFR TXS; RAM FC0Bh, FC0Dh",auto
+CLVK2021 bank 0,15D1h,sub_15D1,186,6,sub_16B8 sub_179F,"SFR P0,PM0",auto
+CLVK2021 bank 0,168Eh,ptr_168E,2,0,,leaf helper,auto
+CLVK2021 bank 0,1690h,sub_1690,40,8,,"SFR P0,PM0",auto
+CLVK2021 bank 0,16B8h,sub_16B8,95,4,,"SFR P0,PM0",auto
+CLVK2021 bank 0,1717h,sub_1717,61,6,,"SFR P0,PM0",auto
+CLVK2021 bank 0,1754h,sub_1754,75,5,,"SFR P0,PM0",auto
+CLVK2021 bank 0,179Fh,sub_179F,30,4,,SFR P0,auto
+CLVK2021 bank 0,17BDh,sub_17BD,80,2,,"SFR P0,PM0",auto
+CLVK2021 bank 0,180Dh,callt_180D,27,2,callt_1859,helper; calls callt_1859,auto
+CLVK2021 bank 0,1828h,callt_1828,45,3,,SFR ADM,auto
+CLVK2021 bank 0,1855h,callt_1855,2,0,,leaf helper,auto
+CLVK2021 bank 0,1857h,callt_1857,2,0,,leaf helper,auto
+CLVK2021 bank 0,1859h,callt_1859,55,5,,RAM FC39h,auto
+CLVK2021 bank 0,1890h,int_1890,39,0,,A/D conversion done interrupt,hand
+CLVK2021 bank 0,18B7h,callt_18B7,17,1,,"SFR P0,PM0",auto
+CLVK2021 bank 0,18C8h,callt_18C8,88,1,sub_1690 sub_1754 sub_197D,"helper; calls sub_1690, sub_1754, sub_197D",auto
+CLVK2021 bank 0,1923h,callt_1923,85,4,sub_1690 sub_16B8 sub_179F sub_197D,"helper; calls sub_1690, sub_16B8, sub_179F",auto
+CLVK2021 bank 0,197Bh,callt_197B,1,0,,leaf helper,auto
+CLVK2021 bank 0,197Ch,callt_197C,1,0,,leaf helper,auto
+CLVK2021 bank 0,197Dh,sub_197D,160,2,sub_16B8 sub_179F,"SFR P0,PM0",auto
+CLVK2021 bank 0,1A20h,sub_1A20,537,1,callt_180D callt_1859 callt_18B7 callt_1923 sub_206A,"SFR INTM0,INTM1,ISM0H,ISM0L,P0; RAM C094h, C096h",auto
+CLVK2021 bank 0,1C39h,sub_1C39,130,2,sub_2183 sub_259C,"RAM C0D6h, C0D8h, C0DAh, C0DCh",auto
+CLVK2021 bank 0,1CBBh,sub_1CBB,907,3,callt_0E42 callt_0F70 sub_2B92,"RAM FC09h, FC0Dh, FD6Bh",auto
+CLVK2021 bank 0,2027h,ROM_checksum_test,67,1,,ROM checksum test,hand
+CLVK2021 bank 0,206Ah,sub_206A,21,1,,leaf helper,auto
+CLVK2021 bank 0,20B1h,sub_20B1,64,17,callt_0990 sub_20F1,"text: ""CLVK2021""; RAM FC09h",auto
+CLVK2021 bank 0,20F1h,sub_20F1,33,1,callt_0990 sub_0728,RAM FC1Dh,auto
+CLVK2021 bank 0,2112h,int_2112,113,0,sub_07AF sub_259C,"Interrupt 02h: watchdog/NMI, raises 2000h/2001h",hand
+CLVK2021 bank 0,2183h,sub_2183,32,4,sub_21A3,helper; calls sub_21A3,auto
+CLVK2021 bank 0,21A3h,sub_21A3,95,2,sub_2202 sub_2221 sub_2240 sub_2297,"uses EC00h I/O; RAM EC01h, ED00h, ED01h",auto
+CLVK2021 bank 0,2202h,sub_2202,31,1,,"uses EE01h I/O; RAM E000h, E001h",auto
+CLVK2021 bank 0,2221h,sub_2221,31,1,,"uses EE01h I/O; RAM E002h, E003h",auto
+CLVK2021 bank 0,2240h,sub_2240,84,3,,SFR P0,auto
+CLVK2021 bank 0,2297h,sub_2297,19,1,,leaf helper,auto
+CLVK2021 bank 0,22AAh,sub_22AA,251,1,,"RAM FC4Bh, FC4Dh, FC53h, FC55h",auto
+CLVK2021 bank 0,23A5h,sub_23A5,36,2,callt_0963 callt_0A56 sub_08D7 sub_23C9,"helper; calls callt_0963, callt_0A56, sub_08D7",auto
+CLVK2021 bank 0,23C9h,sub_23C9,233,1,callt_0A56 sub_24BE,SFR RXB,auto
+CLVK2021 bank 0,24BEh,sub_24BE,184,10,callt_0990 sub_06C8 sub_08D7,RAM FC1Dh,auto
+CLVK2021 bank 0,2575h,sub_2575,39,0,callt_0990 sub_08D7,"text: ""einÂ¯""",auto
+CLVK2021 bank 0,259Ch,sub_259C,48,2,,leaf helper,auto
+CLVK2021 bank 0,25CFh,sub_25CF,43,0,callt_1828 callt_1923,"helper; calls callt_1828, callt_1923",auto
+CLVK2021 bank 0,25FAh,sub_25FA,638,1,,"RAM C0CAh, C0CCh, C0CEh, C0D0h",auto
+CLVK2021 bank 0,2877h,int_2877,13,0,sub_2A61,helper; calls sub_2A61,auto
+CLVK2021 bank 0,2884h,ptr_2884,15,0,sub_2A61,helper; calls sub_2A61,auto
+CLVK2021 bank 0,2894h,sub_2894,194,1,callt_1050 callt_11DE,"RAM C0CAh, C0CCh, C0CEh, C0D0h",auto
+CLVK2021 bank 0,2956h,sub_2956,224,1,callt_1050 callt_11DE,"RAM C0CAh, C0CCh, C0CEh, C0D0h",auto
+CLVK2021 bank 0,2A61h,sub_2A61,85,9,sub_2AB6,"uses EE01h I/O; RAM FD0Eh, FD10h",auto
+CLVK2021 bank 0,2AB6h,sub_2AB6,124,1,callt_0990 callt_0A56 callt_1923 sub_0769 sub_07CC sub_08D7,"text: ""Ueberwachung: IJ/""; uses EE00h I/O, EE01h I/O",auto
+CLVK2021 bank 0,2B32h,sub_2B32,96,1,callt_0963 callt_0990 callt_0A56 sub_0769 sub_07A5 sub_07BE,"text: ""SYSTEMFEHLER:  Fehlercode:""",auto
+CLVK2021 bank 0,2B92h,sub_2B92,1,1,,leaf helper,auto
+CLVK2021 bank 0,2B93h,sub_2B93,35,2,callt_1828,uses EE01h I/O; RAM EE02h,auto
+CLVK2021 bank 0,2BF2h,sub_2BF2,242,1,callt_0963 callt_0990 callt_0A56 sub_064A sub_0785 sub_08C1,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""; RAM FB00h, FC37h",auto
+CLVK2021 bank 0,304Fh,sub_304F,468,1,callt_0963 callt_0990 callt_0A56 callt_0F70 callt_1050 sub_0785,"text: ""zÃ¾ : MODW_1: Standard Schalter 0..7{Ã¾!: MODW_2:""; RAM FC0Dh, FC37h",auto
+CLVK2021 bank 0,334Bh,sub_334B,463,1,callt_0963 callt_0990 callt_0F70 callt_1050 sub_0769 sub_0785,"text: ""- - - -   1.8  EEPROM EDITOR  ?Adresse:""; RAM FC0Bh, FC0Dh",auto
+CLVK2021 bank 0,364Dh,sub_364D,208,1,callt_0963 callt_0990 callt_0A56 sub_0785 sub_08C1 sub_1CBB,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""; SFR RXB",auto
+CLVK2021 bank 0,3788h,sub_3788,108,1,callt_0963 callt_0990 callt_11BA callt_11DE sub_0769 sub_08C1,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""; RAM FC0Dh",auto
+CLVK2021 bank 0,392Bh,sub_392B,298,1,callt_0963 callt_0990 callt_0A56 sub_0785 sub_08C1 sub_20B1,"text: ""Ã¿Â·Ã´Ãµ""; SFR P0,PM0,PM3; uses EC00h I/O, EE01h I/O; RAM EC01h",auto
+CLVK2021 bank 0,3ADBh,sub_3ADB,61,1,callt_0963 callt_0990 callt_0A56 sub_08C1 sub_08D7,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""",auto
+CLVK2021 bank 0,3BBBh,sub_3BBB,207,1,callt_0963 callt_0990 callt_0A56 callt_1923 sub_08D7 sub_4586,"text: ""Ausgangssignal:""",auto
+CLVK2021 bank 0,3D3Eh,sub_3D3E,448,1,callt_0963 callt_0990 callt_0A56 callt_18C8 sub_08A5 sub_08D7,"text: ""LOW""; RAM FC37h",auto
+CLVK2021 bank 0,3F91h,sub_3F91,105,1,callt_0963 callt_0990 callt_0A56 sub_0785,RAM FC37h,auto
+CLVK2021 bank 0,4068h,sub_4068,83,1,callt_0963 callt_0990 callt_0A56 sub_0785 sub_08C1 sub_20B1,"helper; calls callt_0963, callt_0990, callt_0A56",auto
+CLVK2021 bank 0,41F1h,sub_41F1,147,1,callt_0963 callt_0990 callt_180D callt_1828 callt_1859 sub_070C,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""",auto
+CLVK2021 bank 0,42F0h,sub_42F0,85,1,callt_0963 callt_0990 callt_0A56 sub_064A sub_0785 sub_08C1,"helper; calls callt_0963, callt_0990, callt_0A56",auto
+CLVK2021 bank 0,4373h,sub_4373,27,1,callt_0990 sub_08C1 sub_20B1 sub_2BF2,"helper; calls callt_0990, sub_08C1, sub_20B1",auto
+CLVK2021 bank 0,438Eh,sub_438E,142,1,callt_0963 callt_0A56 sub_08A5 sub_08AF sub_08D7 sub_441C,SFR RXB,auto
+CLVK2021 bank 0,441Ch,sub_441C,86,1,callt_0990 sub_08AF sub_08D7,"helper; calls callt_0990, sub_08AF, sub_08D7",auto
+CLVK2021 bank 0,4472h,sub_4472,139,1,callt_0963 callt_0A56 sub_0785 sub_081B sub_08A5 sub_08D7,RAM FC0Eh,auto
+CLVK2021 bank 0,4503h,sub_4503,73,1,callt_0990 sub_0896 sub_08D7,"helper; calls callt_0990, sub_0896, sub_08D7",auto
+CLVK2021 bank 0,454Ch,sub_454C,15,1,,leaf helper,auto
+CLVK2021 bank 0,455Bh,sub_455B,43,1,callt_0990 sub_454C,RAM FC1Dh,auto
+CLVK2021 bank 0,4586h,sub_4586,61,1,sub_07A5,RAM FC37h,auto
+CLVK2021 bank 0,5215h,sub_5215,200,1,callt_0963 callt_0990 callt_0A56 callt_1859 sub_07AF sub_08C1,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""; RAM EE02h",auto
+CLVK2021 bank 0,54AFh,sub_54AF,391,1,callt_0963 callt_0990 callt_0A56 callt_1859 sub_07AF sub_08C1,"text: ""geschlossen(Ã""; SFR RXB; uses EE01h I/O; RAM EC01h, EE02h",auto
+CLVK2021 bank 0,5872h,sub_5872,324,1,callt_0963 callt_0990 callt_0A56 sub_08C1 sub_08D7 sub_20B1,RAM EE02h,auto
+CLVK2021 bank 0,59B6h,sub_59B6,160,1,callt_0963 callt_0A56 sub_08D7 sub_21A3 sub_24BE,SFR RXB,auto
+CLVK2021 bank 0,5E5Bh,sub_5E5B,101,1,callt_0963 callt_0990 callt_0A56 sub_0785 sub_08C1 sub_20B1,"helper; calls callt_0963, callt_0990, callt_0A56",auto
+CLVK2021 bank 0,5EC0h,sub_5EC0,418,1,callt_0963 callt_0990 callt_0A56 sub_08C1 sub_08D7 sub_20B1,"RAM C0CAh, C0CCh, C0CEh, C0D0h",auto
+CLVK2021 bank 0,6062h,sub_6062,237,1,callt_0963 callt_0990 sub_0769 sub_0785 sub_08C1 sub_08D7,"text: ""$Q,[UÃÃÂ¯""",auto
+CLVK2021 bank 0,614Fh,sub_614F,40,1,callt_0963 callt_0990 sub_0785 sub_08C1 sub_6177,"text: ""<ENTER> zum Menue!- - - -    H A A S   L A S""",auto
+CLVK2021 bank 0,6177h,sub_6177,8849,2,,leaf helper,auto
+CLVK2021 bank 0,8B38h,sub_8B38,632,1,callt_0963 callt_0990 callt_0A56 sub_0785 sub_08C1 sub_20B1,"helper; calls callt_0963, callt_0990, callt_0A56",auto
+CLVK2021 bank 0,92B5h,sub_92B5,236,1,callt_0990 callt_0A56 callt_0F70 callt_1050 sub_08D7 sub_20B1,RAM FC0Dh,auto
+CLVK2021 bank 0,93A1h,sub_93A1,338,1,callt_0963 callt_0990 sub_08D7 sub_22AA sub_24BE,"RAM FC5Dh, FD09h",auto
+CLVK2021 bank 0,98CAh,sub_98CA,346,1,callt_0963 callt_0990 callt_0F70 callt_1050 sub_08C1 sub_08D7,RAM FC0Dh,auto
+CLVK2021 bank 0,9D08h,sub_9D08,271,1,callt_0963 callt_0990 callt_0A56 callt_0F70 callt_1050 sub_08C1,"text: ""(0) Zurueck zum Menue7    Eingabe:      <0..9> A""; RAM FC0Dh",auto
+CLVK2021 bank 0,9E17h,sub_9E17,71,3,sub_08D7 sub_24BE,"helper; calls sub_08D7, sub_24BE",auto
+CLVK2021 bank 0,9E5Eh,sub_9E5E,107,3,callt_0A56 sub_23A5,"helper; calls callt_0A56, sub_23A5",auto
+CLVK2021 bank 1,0279h,RESET_entry,272,0,sub_0389,Reset entry (kernel),hand
+CLVK2021 bank 1,0389h,sub_0389,551,1,ROM_checksum_test callt_08E1 callt_0963 callt_0990 callt_0A56 sub_05B0,"Boot tests: serial, ports, ROM, EEPROM, user hardware",hand
+CLVK2021 bank 1,05B0h,sub_05B0,102,1,callt_0963 callt_0990 callt_0A56 sub_061C sub_0785 sub_07AF,"text: ""failed!""; SFR P8; RAM FB00h; raises faults",auto
+CLVK2021 bank 1,061Ch,sub_061C,181,2,callt_0990,"text: ""CLVK2021""",auto
+CLVK2021 bank 1,06C8h,sub_06C8,86,1,,leaf helper,auto
+CLVK2021 bank 1,071Eh,ptr_071E,10,0,callt_0990,helper; calls callt_0990,auto
+CLVK2021 bank 1,0728h,sub_0728,38,2,sub_074E,helper; calls sub_074E,auto
+CLVK2021 bank 1,074Eh,sub_074E,27,1,,leaf helper,auto
+CLVK2021 bank 1,0769h,sub_0769,28,2,callt_0990 sub_0728,RAM FC1Dh,auto
+CLVK2021 bank 1,0785h,sub_0785,32,3,callt_0A56 sub_07A5,"helper; calls callt_0A56, sub_07A5",auto
+CLVK2021 bank 1,07A5h,sub_07A5,10,2,,leaf helper,auto
+CLVK2021 bank 1,07AFh,sub_07AF,15,14,sub_07A5,helper; calls sub_07A5,auto
+CLVK2021 bank 1,07BEh,sub_07BE,14,2,,SFR P9,auto
+CLVK2021 bank 1,07CCh,sub_07CC,14,3,,SFR P9,auto
+CLVK2021 bank 1,07DAh,sub_07DA,65,1,sub_07AF,SFR P9,auto
+CLVK2021 bank 1,081Bh,sub_081B,126,1,,leaf helper,auto
+CLVK2021 bank 1,08AFh,ptr_08AF,18,0,,leaf helper,auto
+CLVK2021 bank 1,08C1h,sub_08C1,22,2,callt_0A56 sub_08D7,"helper; calls callt_0A56, sub_08D7",auto
+CLVK2021 bank 1,08D7h,sub_08D7,10,8,callt_0A56,helper; calls callt_0A56,auto
+CLVK2021 bank 1,08E1h,callt_08E1,130,1,callt_0A56 sub_07AF,"SFR ASIM,BRG,BRGM,RXB,TXS; RAM FC00h, FC02h, FC04h, FC0Eh",auto
+CLVK2021 bank 1,0963h,callt_0963,45,6,,RAM FC0Fh,auto
+CLVK2021 bank 1,0990h,callt_0990,19,12,,leaf helper,auto
+CLVK2021 bank 1,09A3h,sub_09A3,87,1,sub_07AF sub_0E36,"SFR TXS; RAM FC02h, FC1Ah, FC1Ch",auto
+CLVK2021 bank 1,09FAh,callt_09FA,73,0,,leaf helper,auto
+CLVK2021 bank 1,0A56h,callt_0A56,686,12,sub_07AF sub_09A3 sub_0E24 sub_0E36,"RAM FC00h, FC02h, FC04h",auto
+CLVK2021 bank 1,0D07h,int_0D07,200,0,sub_07AF sub_0E24 sub_0E36,Serial receive interrupt,hand
+CLVK2021 bank 1,0DCFh,int_0DCF,66,0,sub_0E36,Serial transmit interrupt,hand
+CLVK2021 bank 1,0E11h,int_0E11,19,0,,Serial error interrupt,hand
+CLVK2021 bank 1,0E24h,sub_0E24,18,2,,SFR TXS,auto
+CLVK2021 bank 1,0E36h,sub_0E36,12,4,,leaf helper,auto
+CLVK2021 bank 1,0E42h,callt_0E42,288,1,callt_0F70 callt_11BA callt_11DE sub_1533 sub_17BD,"text: ""!ÃªtÃªt""; SFR P0,PM0; RAM FC0Bh",auto
+CLVK2021 bank 1,0F70h,callt_0F70,219,6,sub_14B2 sub_15D1 sub_1690 sub_1717 sub_17BD,"text: ""!ÃªtÃªt""; RAM FC0Bh",auto
+CLVK2021 bank 1,1050h,callt_1050,357,2,callt_0F70 sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,"text: ""!ÃªtÃªt""; RAM FC0Bh",auto
+CLVK2021 bank 1,11B8h,ptr_11B8,2,0,,leaf helper,auto
+CLVK2021 bank 1,11BAh,callt_11BA,36,3,sub_122A sub_133B sub_1427,"helper; calls sub_122A, sub_133B, sub_1427",auto
+CLVK2021 bank 1,11DEh,callt_11DE,54,1,sub_122A sub_133B sub_1427,"helper; calls sub_122A, sub_133B, sub_1427",auto
+CLVK2021 bank 1,1216h,ptr_1216,20,0,callt_11BA sub_3139,raises faults,auto
+CLVK2021 bank 1,122Ah,sub_122A,265,2,callt_0F70 callt_1050 callt_11BA sub_14B2 sub_1533 sub_15D1,"text: ""!ÃªtÃªt""; RAM FC0Bh",auto
+CLVK2021 bank 1,133Bh,sub_133B,231,2,sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,"text: ""!ÃªtÃªt""; RAM FC0Bh",auto
+CLVK2021 bank 1,1427h,sub_1427,134,2,callt_0F70 sub_1533 sub_15D1 sub_1690 sub_1717 sub_1754,"text: ""!ÃªtÃªt""; RAM FC0Bh",auto
+CLVK2021 bank 1,14B2h,sub_14B2,129,3,sub_1717 sub_1754,RAM FC0Bh,auto
+CLVK2021 bank 1,1533h,sub_1533,155,5,sub_14B2 sub_15D1 sub_1690 sub_16B8 sub_179F sub_3139,"SFR TXS; RAM FC0Bh, FC0Dh; raises faults",auto
+CLVK2021 bank 1,15D1h,sub_15D1,186,6,sub_16B8 sub_179F,"SFR P0,PM0",auto
+CLVK2021 bank 1,168Eh,ptr_168E,2,0,,leaf helper,auto
+CLVK2021 bank 1,1690h,sub_1690,40,8,,"SFR P0,PM0",auto
+CLVK2021 bank 1,16B8h,sub_16B8,95,4,,"SFR P0,PM0",auto
+CLVK2021 bank 1,1717h,sub_1717,61,6,,"SFR P0,PM0",auto
+CLVK2021 bank 1,1754h,sub_1754,75,5,,"SFR P0,PM0",auto
+CLVK2021 bank 1,179Fh,sub_179F,30,4,,SFR P0,auto
+CLVK2021 bank 1,17BDh,sub_17BD,80,2,,"SFR P0,PM0",auto
+CLVK2021 bank 1,180Dh,callt_180D,27,1,callt_1859,helper; calls callt_1859,auto
+CLVK2021 bank 1,1828h,callt_1828,45,7,,SFR ADM,auto
+CLVK2021 bank 1,1855h,callt_1855,2,0,,leaf helper,auto
+CLVK2021 bank 1,1857h,callt_1857,2,0,,leaf helper,auto
+CLVK2021 bank 1,1859h,callt_1859,55,3,,RAM FC39h,auto
+CLVK2021 bank 1,1890h,int_1890,39,0,,A/D conversion done interrupt,hand
+CLVK2021 bank 1,18B7h,callt_18B7,17,3,,"SFR P0,PM0",auto
+CLVK2021 bank 1,18C8h,callt_18C8,88,3,sub_1690 sub_1754 sub_197D,"helper; calls sub_1690, sub_1754, sub_197D",auto
+CLVK2021 bank 1,1923h,callt_1923,85,9,sub_1690 sub_16B8 sub_179F sub_197D,"helper; calls sub_1690, sub_16B8, sub_179F",auto
+CLVK2021 bank 1,197Bh,callt_197B,1,0,,leaf helper,auto
+CLVK2021 bank 1,197Ch,callt_197C,1,0,,leaf helper,auto
+CLVK2021 bank 1,197Dh,sub_197D,160,2,sub_16B8 sub_179F,"SFR P0,PM0",auto
+CLVK2021 bank 1,1A20h,sub_1A20,537,1,callt_180D callt_1859 callt_18B7 callt_1923 sub_206A,"text: ""sN N""; SFR INTM0,INTM1,ISM0H,ISM0L,P0; RAM C094h, C096h",auto
+CLVK2021 bank 1,1C39h,sub_1C39,130,1,sub_2183 sub_259C,"RAM C0D6h, C0D8h, C0DAh, C0DCh",auto
+CLVK2021 bank 1,1CBBh,sub_1CBB,907,1,callt_0E42 callt_0F70 sub_286F,"text: ""!ÃªtÃªt""; RAM FC09h, FC0Dh, FD6Bh",auto
+CLVK2021 bank 1,2027h,ROM_checksum_test,67,1,,ROM checksum test,hand
+CLVK2021 bank 1,206Ah,sub_206A,21,1,,leaf helper,auto
+CLVK2021 bank 1,20B1h,sub_20B1,64,0,callt_0990 sub_20F1,"text: ""CLVK2021""; RAM FC09h",auto
+CLVK2021 bank 1,20F1h,sub_20F1,33,3,callt_0990 sub_0728,RAM FC1Dh,auto
+CLVK2021 bank 1,2112h,int_2112,113,0,sub_07AF sub_259C,"Interrupt 02h: watchdog/NMI, raises 2000h/2001h",hand
+CLVK2021 bank 1,2183h,sub_2183,32,2,sub_21A3,helper; calls sub_21A3,auto
+CLVK2021 bank 1,21A3h,sub_21A3,95,1,sub_2202 sub_2221 sub_2240 sub_2297,"uses EC00h I/O; RAM EC01h, ED00h, ED01h",auto
+CLVK2021 bank 1,2202h,sub_2202,31,3,,"uses EE01h I/O; RAM E000h, E001h",auto
+CLVK2021 bank 1,2221h,sub_2221,31,2,,"uses EE01h I/O; RAM E002h, E003h",auto
+CLVK2021 bank 1,2240h,sub_2240,84,2,,SFR P0,auto
+CLVK2021 bank 1,2297h,sub_2297,19,15,,leaf helper,auto
+CLVK2021 bank 1,22AAh,sub_22AA,287,1,,"RAM FC4Bh, FC4Dh, FC53h, FC55h",auto
+CLVK2021 bank 1,23C9h,sub_23C9,233,1,callt_0A56 sub_24BE,SFR RXB,auto
+CLVK2021 bank 1,24BEh,sub_24BE,184,3,callt_0990 sub_06C8 sub_08D7,RAM FC1Dh,auto
+CLVK2021 bank 1,2575h,sub_2575,39,0,callt_0990 sub_08D7,"text: ""einÂ¯""",auto
+CLVK2021 bank 1,259Ch,sub_259C,48,12,,leaf helper,auto
+CLVK2021 bank 1,25CFh,sub_25CF,43,1,callt_1828 callt_1923,"helper; calls callt_1828, callt_1923",auto
+CLVK2021 bank 1,25FAh,sub_25FA,629,1,,"RAM C0CAh, C0CCh, C0CEh, C0D0h",auto
+CLVK2021 bank 1,286Fh,sub_286F,2207,1,sub_2297,"RAM C0F3h, FC0Dh, FC3Bh, FC3Ch",auto
+CLVK2021 bank 1,3139h,sub_3139,405,29,callt_18C8 sub_07AF sub_3139 sub_32DA,Raise fault (all 125 CLV codes),hand
+CLVK2021 bank 1,32DAh,sub_32DA,351,1,callt_1923 callt_AC45 sub_07AF sub_07CC sub_2183 sub_3439,"text: ""tN N""; SFR P0,P8; uses EE00h I/O, EE01h I/O; RAM C094h, C096h, FC06h",auto
+CLVK2021 bank 1,3439h,sub_3439,421,1,callt_0963 callt_0990 callt_0A56 sub_0769 sub_07AF sub_07BE,"text: ""SYSTEMFEHLER:  Fehlercode:""; SFR P8; uses EE01h I/O; RAM C094h, C096h, FB00h, FC09h",auto
+CLVK2021 bank 1,35E7h,sub_35E7,120,1,sub_07AF sub_7D16,SFR RXB; RAM FD10h,auto
+CLVK2021 bank 1,365Fh,sub_365F,60,1,sub_3139,raises faults,auto
+CLVK2021 bank 1,36A0h,ptr_36A0,77,0,sub_3139,raises faults,auto
+CLVK2021 bank 1,36F1h,ptr_36F1,80,0,sub_3139,raises faults,auto
+CLVK2021 bank 1,373Ah,ptr_373A,43,0,,leaf helper,auto
+CLVK2021 bank 1,3767h,ptr_3767,670,0,sub_3139,Parameter-set / CAN command checks (C8xx/CAxx/CBxx/F00x),hand
+CLVK2021 bank 1,3A05h,sub_3A05,736,5,sub_2202 sub_2297 sub_3E22 sub_3E70,"RAM C0D6h, C0D8h, C0DAh, C0DCh",auto
+CLVK2021 bank 1,3CE5h,sub_3CE5,317,1,sub_3E22,"RAM C0DFh, C0E6h, C0E7h, C0E9h",auto
+CLVK2021 bank 1,3E22h,sub_3E22,78,2,,"RAM C0E4h, C0E6h",auto
+CLVK2021 bank 1,3E70h,sub_3E70,118,1,sub_2297,helper; calls sub_2297,auto
+CLVK2021 bank 1,3EE6h,sub_3EE6,80,1,sub_2297,"RAM FC55h, FC57h, FC59h, FCFDh",auto
+CLVK2021 bank 1,3F36h,sub_3F36,77,1,sub_2297,"RAM FC49h, FC5Ch, FD0Ah, FD0Bh",auto
+CLVK2021 bank 1,3F83h,sub_3F83,97,2,sub_40E1 sub_40FB,"RAM EC01h, FC4Bh, FC4Dh, FC4Fh",auto
+CLVK2021 bank 1,3FE4h,P_SCHW_LF_K_correction,253,0,sub_2202 sub_2221 sub_2240 sub_2297 sub_40FB,P_SCHW_LF_K correction of threshold power (new in 2021),hand
+CLVK2021 bank 1,40E1h,sub_40E1,26,1,,RAM FC5Eh,auto
+CLVK2021 bank 1,40FBh,sub_40FB,27,2,,leaf helper,auto
+CLVK2021 bank 1,4116h,sub_4116,961,2,callt_0F70 callt_1050 callt_1923 sub_07AF sub_3139 sub_3A05,"text: ""!ÃªtÃªt""; RAM C094h, C096h, C0A9h, C182h; raises faults",auto
+CLVK2021 bank 1,44DAh,sub_44DA,180,2,sub_7DAE sub_B6D4,"RAM C094h, C096h, FD61h",auto
+CLVK2021 bank 1,4591h,sub_4591,40,1,,RAM EE02h,auto
+CLVK2021 bank 1,45B9h,ptr_45B9,1728,0,callt_1828 sub_3139 sub_4EC7 sub_7D16 sub_BA8E,"text: ""!ÃªtÃªt""; SFR ADM; RAM C0F5h, C0F7h, C0F9h, C0FBh; raises faults",auto
+CLVK2021 bank 1,4C7Fh,sub_4C7F,18,1,,leaf helper,auto
+CLVK2021 bank 1,4C91h,ptr_4C91,566,0,callt_1828 sub_259C sub_3139,"SFR ADM; RAM C101h, C103h, C105h, C107h; raises faults",auto
+CLVK2021 bank 1,4EC7h,sub_4EC7,120,3,sub_259C,"RAM FC41h, FD66h, FD68h",auto
+CLVK2021 bank 1,4F3Fh,sub_4F3F,55,1,sub_259C sub_3139,"RAM FC40h, FD67h, FD69h; raises faults",auto
+CLVK2021 bank 1,4F77h,ptr_4F77,27,0,callt_1923,RAM FD69h,auto
+CLVK2021 bank 1,4F92h,sub_4F92,426,1,callt_18C8 sub_07AF sub_2297 sub_25CF,"text: ""Ã¤`0ÃAV5""; RAM FC44h, FD14h, FD16h, FD18h",auto
+CLVK2021 bank 1,513Ch,sub_513C,237,3,callt_1828 callt_1923 sub_2297,"SFR ADM; RAM FC47h, FD18h, FD1Ah, FD1Eh",auto
+CLVK2021 bank 1,5229h,sub_5229,237,3,callt_1828 callt_1923 sub_2297,"text: ""Ã°AV,9""; SFR ADM; RAM FC47h, FD18h, FD1Ah, FD20h",auto
+CLVK2021 bank 1,5316h,sub_5316,221,2,callt_1828 callt_1923 sub_2297,"SFR ADM; RAM C16Bh, FC47h, FD1Ch, FD2Ah",auto
+CLVK2021 bank 1,53F3h,sub_53F3,213,2,,"SFR ADM,P2; uses EE01h I/O; RAM C151h, C153h, C155h, C157h",auto
+CLVK2021 bank 1,54C8h,int_54C8,45,0,sub_44DA,"Interrupt 1Ch: timer tick, reload 900",hand
+CLVK2021 bank 1,54F5h,int_54F5,48,0,sub_3139 sub_4EC7,"Interrupt 10h: calls sub_4EC7, raises faults",hand
+CLVK2021 bank 1,5525h,int_5525,91,0,sub_259C sub_3139,"Interrupt 0Ah: pulse timing monitor (3117h, 3140h)",hand
+CLVK2021 bank 1,5580h,ptr_5580,393,0,sub_259C sub_3139 sub_4EC7,"SFR P0; uses EC00h I/O, EE01h I/O; RAM C0DAh, C137h, EE02h, FC3Bh; raises faults",auto
+CLVK2021 bank 1,570Ah,ptr_570A,93,0,sub_259C sub_3139 sub_7D3B,"RAM EE02h, FC43h; raises faults",auto
+CLVK2021 bank 1,5767h,int_5767,390,0,sub_259C sub_3139,"Interrupt 18h: pulse/discharge supervision, 31xxh faults",hand
+CLVK2021 bank 1,58F0h,ptr_58F0,422,0,callt_18B7 sub_3139 sub_53F3 sub_5FEB sub_6213,"SFR P2; uses EC00h I/O, EE00h I/O; RAM C0F3h, C0F7h, C137h, C151h; raises faults",auto
+CLVK2021 bank 1,5A96h,ptr_5A96,1347,0,sub_259C sub_3139 sub_3A05 sub_3CE5 sub_6213 sub_6224,"text: ""Ueberwachung: IJ/""; SFR TM1; uses EE00h I/O, EE01h I/O; RAM C094h, C096h, C0CAh, C0CCh; raises faults",auto
+CLVK2021 bank 1,5FEBh,sub_5FEB,549,1,callt_1828 sub_2297 sub_259C sub_3139 sub_53F3,"text: ""!ÃªtÃªt""; SFR ADM,P0,P8; uses EC00h I/O, EE00h I/O; RAM C133h, C135h, C137h, C139h; raises faults",auto
+CLVK2021 bank 1,6213h,sub_6213,17,2,callt_AD6A sub_3139,RAM FD4Dh; raises faults,auto
+CLVK2021 bank 1,6224h,sub_6224,153,1,callt_AD6A sub_3139 sub_365F sub_44DA sub_4591 sub_4C7F,"uses EE00h I/O; RAM C000h, C002h, EF00h, FCDAh; raises faults",auto
+CLVK2021 bank 1,62C0h,ptr_62C0,4626,0,callt_18C8 callt_1923 sub_2297 sub_3139 sub_7D16 sub_7D3B,"Supply monitor: temperatures, voltages, inputs (13xx/19xx/23xx/40xx)",hand
+CLVK2021 bank 1,74EAh,int_74EA,20,0,sub_3139,"Unexpected interrupt, raises C701h",hand
+CLVK2021 bank 1,74FDh,ptr_74FD,30,0,callt_18B7,helper; calls callt_18B7,auto
+CLVK2021 bank 1,751Bh,CAN_rx_dispatch_by_type,96,0,sub_7679,CAN receive dispatch by message type (CLV_ZR picks table),hand
+CLVK2021 bank 1,7679h,sub_7679,3,1,,Default CAN handler: ignore frame,hand
+CLVK2021 bank 1,767Ch,case_767C,46,0,sub_7CF9,RAM C0D6h,auto
+CLVK2021 bank 1,76AAh,case_76AA,94,0,sub_7CF9,SFR TM1; RAM FD4Dh,auto
+CLVK2021 bank 1,7708h,ptr_7708,19,0,sub_3A05,SFR P0,auto
+CLVK2021 bank 1,771Bh,case_771B,39,0,,leaf helper,auto
+CLVK2021 bank 1,7742h,case_7742,39,0,,"RAM C0DAh, C0DCh, C0DEh",auto
+CLVK2021 bank 1,7769h,case_7769,46,0,,"RAM C0DAh, FC5Fh, FC61h",auto
+CLVK2021 bank 1,7797h,case_7797,46,0,,"RAM C0D6h, FC5Fh, FC61h",auto
+CLVK2021 bank 1,77C5h,case_77C5,46,0,,"RAM C0D6h, C0D8h, FC61h",auto
+CLVK2021 bank 1,77F3h,case_77F3,32,0,,"RAM C0D6h, C0D8h",auto
+CLVK2021 bank 1,7813h,case_7813,18,0,sub_3A05,RAM C0D8h,auto
+CLVK2021 bank 1,7825h,case_7825,47,0,,leaf helper,auto
+CLVK2021 bank 1,7856h,case_7856,37,0,,RAM C0D6h,auto
+CLVK2021 bank 1,787Bh,case_787B,23,0,sub_7CF9,helper; calls sub_7CF9,auto
+CLVK2021 bank 1,7892h,case_7892,94,0,sub_7CF9,"RAM C0D6h, FD4Ch",auto
+CLVK2021 bank 1,78F0h,case_78F0,43,0,sub_7CF9,RAM FD4Ch,auto
+CLVK2021 bank 1,791Bh,case_791B,38,0,,leaf helper,auto
+CLVK2021 bank 1,7943h,case_7943,3,0,,leaf helper,auto
+CLVK2021 bank 1,7946h,case_7946,7,0,sub_7CF9,helper; calls sub_7CF9,auto
+CLVK2021 bank 1,794Dh,case_794D,334,0,sub_7D57,"RAM C096h, FD48h, FD4Bh, FD51h",auto
+CLVK2021 bank 1,7AA7h,case_7AA7,118,0,sub_7CF9,"RAM FD4Bh, FD4Ch, FD5Bh",auto
+CLVK2021 bank 1,7B1Dh,case_7B1D,8,0,,leaf helper,auto
+CLVK2021 bank 1,7B25h,case_7B25,17,0,,leaf helper,auto
+CLVK2021 bank 1,7B36h,case_7B36,57,0,sub_7CF9,"RAM C0CEh, C0D0h, C404h, C406h",auto
+CLVK2021 bank 1,7B6Fh,case_7B6F,41,0,,"RAM C0D2h, C0D4h, C408h, C40Ah",auto
+CLVK2021 bank 1,7B98h,case_7B98,24,0,,RAM FC57h,auto
+CLVK2021 bank 1,7BB0h,case_7BB0,24,0,,RAM FC53h,auto
+CLVK2021 bank 1,7BC8h,case_7BC8,24,0,,RAM FC51h,auto
+CLVK2021 bank 1,7BE0h,case_7BE0,24,0,,RAM FC55h,auto
+CLVK2021 bank 1,7BF8h,case_7BF8,24,0,,RAM FC4Bh,auto
+CLVK2021 bank 1,7C10h,case_7C10,24,0,,RAM FC59h,auto
+CLVK2021 bank 1,7C28h,case_7C28,24,0,,RAM FC4Dh,auto
+CLVK2021 bank 1,7C40h,case_7C40,24,0,,RAM FC4Fh,auto
+CLVK2021 bank 1,7C58h,case_7C58,43,0,sub_7CF9,"RAM FC5Dh, FD09h",auto
+CLVK2021 bank 1,7C83h,case_7C83,26,0,,leaf helper,auto
+CLVK2021 bank 1,7C9Dh,sub_7C9D,91,1,sub_7D57,RAM C096h,auto
+CLVK2021 bank 1,7CF8h,case_7CF8,1,0,,leaf helper,auto
+CLVK2021 bank 1,7CF9h,sub_7CF9,29,9,,RAM C096h,auto
+CLVK2021 bank 1,7D16h,sub_7D16,37,8,,RAM C096h,auto
+CLVK2021 bank 1,7D3Bh,sub_7D3B,28,2,sub_7D16,RAM FD5Bh,auto
+CLVK2021 bank 1,7D57h,sub_7D57,87,2,,leaf helper,auto
+CLVK2021 bank 1,7DAEh,sub_7DAE,2620,3,callt_0963 callt_0A56 callt_1859 callt_AC45 callt_AD6A sub_0769,"text: ""-> Testing Port A and Port B:""; SFR P0; uses EE01h I/O; RAM C000h, C001h, C002h, C003h; raises faults",auto
+CLVK2021 bank 1,87F0h,sub_87F0,204,2,callt_0990 callt_0A56 sub_08C1 sub_3139,SFR RXB; raises faults,auto
+CLVK2021 bank 1,88BCh,sub_88BC,813,1,callt_0963 callt_0A56 sub_0785 sub_081B sub_2297 sub_7D16,"text: ""!ÃªtÃªt""; SFR RXB,TM1; RAM C0D6h, C0D8h, C0DAh, C0DCh",auto
+CLVK2021 bank 1,8BFEh,sub_8BFE,72,1,callt_0963 callt_0A56 sub_08D7 sub_23C9 sub_3139 sub_513C,RAM FD49h; raises faults,auto
+CLVK2021 bank 1,8C46h,sub_8C46,689,2,sub_3139,Cooling/conductivity measurement checks (13xxh),hand
+CLVK2021 bank 1,8EF7h,sub_8EF7,548,2,sub_3139,Temperature measurement checks (13xxh),hand
+CLVK2021 bank 1,9BDFh,sub_9BDF,609,2,callt_0990 sub_08C1 sub_08D7 sub_24BE,"text: ""- - -  Run_Time_Infos""; RAM FD22h, FD24h",auto
+CLVK2021 bank 1,9E40h,sub_9E40,450,0,sub_08D7 sub_24BE sub_A44E,"RAM C0D6h, C0D8h, C0DAh, C0DCh",auto

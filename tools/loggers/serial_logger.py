@@ -9,7 +9,12 @@ Hotkeys (never sent to the laser):
   F1 / F2   baud rate down / up   (1200 ... 115200, changes immediately)
   F3        display: text  <->  hex
   F4        auto-detect baud: tries each rate for a few seconds, keeps the most readable one
+  F5        German -> English translation of the display on/off (default on)
   Ctrl-]    quit
+
+Translation: the CB1 / CLV console text is German. The live display shows it in English
+(de_en.py, same folder) and a translated copy is written to logs/<label>_<date-time>_en.txt.
+The .log and .bin files always keep the original bytes.
 
 Modes
   Passive (default): only listens. Nothing you type is sent.
@@ -23,6 +28,7 @@ Examples
 import argparse
 import datetime as dt
 import os
+import re
 import sys
 import threading
 import time
@@ -35,7 +41,52 @@ except ImportError:
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGDIR = os.path.join(HERE, "logs")
 BAUDS = [1200, 2400, 4800, 9600, 19200, 38400, 57600, 76800, 115200]
-HELP = "F1/F2 baud down/up, F3 hex/text, F4 auto-detect, Ctrl-] quit"
+HELP = "F1/F2 baud down/up, F3 hex/text, F4 auto-detect, F5 English on/off, Ctrl-] quit"
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from de_en import translate
+except ImportError:  # de_en.py missing: show the original text
+    def translate(text):
+        return text
+
+_CTRL = re.compile(r"([\x00-\x1f\x7f-\xff])")
+
+
+class StreamTranslator:
+    """Buffers console text so words split across serial reads are translated whole.
+
+    Text is released at control characters (CR, LF, ESC ...) or when the buffer gets long;
+    flush() releases whatever is left (called after a short pause in the data)."""
+
+    def __init__(self, enabled=True):
+        self.enabled = enabled
+        self.pend = ""
+
+    def _render(self, s):
+        out = []
+        for part in _CTRL.split(s):
+            if not part:
+                continue
+            if len(part) == 1 and _CTRL.match(part):
+                out.append(part if part in "\r\n\t" else "<%02X>" % ord(part))
+            else:
+                out.append(translate(part) if self.enabled else part)
+        return "".join(out)
+
+    def feed(self, b):
+        self.pend += b.decode("latin-1")
+        cut = max(self.pend.rfind(c) for c in "\r\n\x1b")
+        if cut < 0 and len(self.pend) < 160:
+            return ""
+        if cut < 0:
+            cut = len(self.pend) - 1
+        done, self.pend = self.pend[:cut + 1], self.pend[cut + 1:]
+        return self._render(done)
+
+    def flush(self):
+        done, self.pend = self.pend, ""
+        return self._render(done) if done else ""
 
 
 def now():
@@ -73,6 +124,16 @@ class Logger:
         self.log = open(self.base + ".log", "a", encoding="utf-8", buffering=1)
         self.bins = {}
         self.lock = threading.Lock()
+        self.en = open(self.base + "_en.txt", "a", encoding="utf-8", buffering=1)
+        self.en_tr = {}
+
+    def english(self, name, b=None):
+        """Write the translated console text (b=None: flush after a pause)."""
+        with self.lock:
+            tr = self.en_tr.setdefault(name, StreamTranslator(True))
+            txt = tr.flush() if b is None else tr.feed(b)
+            if txt:
+                self.en.write(txt.replace("\r\n", "\n").replace("\r", "\n"))
 
     def note(self, text):
         with self.lock:
@@ -95,6 +156,18 @@ class Display:
         self.multi = multi
         self.lock = threading.Lock()
         self.at_line_start = True
+        self.tr = StreamTranslator(True)
+
+    def _write_text(self, txt):
+        if txt:
+            sys.stdout.write(txt)
+            self.at_line_start = txt.endswith("\n")
+            sys.stdout.flush()
+
+    def flush_text(self):
+        with self.lock:
+            if not (self.hex or self.multi):
+                self._write_text(self.tr.flush())
 
     def status(self, text):
         with self.lock:
@@ -113,10 +186,7 @@ class Display:
                 sys.stdout.write(f"{now()} {tag}{b.hex(' ')}  |{printable(b)}|\n")
                 self.at_line_start = True
             else:
-                txt = b.decode("latin-1")
-                txt = "".join(c if (32 <= ord(c) < 127 or c in "\r\n\t") else f"<{ord(c):02X}>" for c in txt)
-                sys.stdout.write(txt)
-                self.at_line_start = txt.endswith("\n")
+                self._write_text(self.tr.feed(b))
             sys.stdout.flush()
 
 
@@ -140,6 +210,8 @@ def set_baud(links, baud, logger, display):
 
 
 def reader(ln, logger, display, stop):
+    last = time.time()
+    flushed = True
     while not stop.is_set():
         try:
             b = ln.port.read(ln.port.in_waiting or 1)
@@ -149,9 +221,16 @@ def reader(ln, logger, display, stop):
             break
         if b:
             logger.data(ln.name, "<", b)
+            logger.english(ln.name, b)
             ln.recent.extend(b)
             del ln.recent[:-4096]
             display.show(ln.name, b)
+            last, flushed = time.time(), False
+        elif not flushed and time.time() - last > 0.25:
+            # quiet for a moment: show the rest of a half-received line
+            display.flush_text()
+            logger.english(ln.name)
+            flushed = True
 
 
 def auto_detect(links, logger, display, stop, dwell=3.0):
@@ -199,6 +278,10 @@ def keyboard(links, interactive, logger, display, stop):
             elif code == b"\x3d":  # F3
                 display.hex = not display.hex
                 display.status("display: " + ("HEX" if display.hex else "TEXT"))
+            elif code == b"\x3f":  # F5
+                display.flush_text()
+                display.tr.enabled = not display.tr.enabled
+                display.status("display: " + ("ENGLISH (translated)" if display.tr.enabled else "ORIGINAL German"))
             elif code == b"\x3e":  # F4
                 if worker is None or not worker.is_alive():
                     worker = threading.Thread(target=auto_detect, args=(links, logger, display, stop), daemon=True)
@@ -252,7 +335,7 @@ def main():
         logger.note(f"opened {dev} as '{name or dev}' at {a.baud} 8N1")
         threading.Thread(target=reader, args=(links[-1], logger, display, stop), daemon=True).start()
 
-    print(f"Logging to {logger.base}.log")
+    print(f"Logging to {logger.base}.log  (English copy: {os.path.basename(logger.base)}_en.txt)")
     print(("Interactive: normal keys go to " + links[0].name) if a.interactive else "Passive: listening only.")
     display.status(f"baud {a.baud} 8N1   ({HELP})")
     try:
@@ -263,7 +346,9 @@ def main():
     time.sleep(0.2)
     for ln in links:
         ln.port.close()
-    print("\nSaved:", logger.base + ".log")
+    for ln in links:
+        logger.english(ln.name)
+    print("\nSaved:", logger.base + ".log", "and", logger.base + "_en.txt")
 
 
 if __name__ == "__main__":
