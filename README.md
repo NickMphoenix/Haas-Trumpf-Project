@@ -71,3 +71,7 @@ The disassembler core is a small part of MAME (BSD-3-Clause, see `tools/disasm/m
 
 Contributions and captures from other machines (HL504P, HL1004P, other firmware
 versions) are welcome. Please share findings and logs, not firmware images.
+
+## License
+
+Code: MIT (`LICENSE`). Documentation: CC BY 4.0 (`LICENSE-docs.md`). The MAME disassembler core keeps its BSD-3-Clause license. Firmware images and other Haas/Trumpf material are not covered; see `LICENSE-docs.md`.
