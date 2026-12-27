@@ -45,21 +45,41 @@ try:
 except Exception as e:  # can_logger.py must be in the same folder
     sys.exit(f"can_logger.py must be in the same folder as this script ({e}).")
 
+CFG = [  # the CLV's configuration dump after a CB1 "laser on" (42h), captured 27 Dec 2026, CLVK2020
+    {"type": "5A", "data": "02"},
+    {"type": "98", "data": "02 00 96"}, {"type": "9A", "data": "02 13 88"},
+    {"type": "9C", "data": "02 07 C2"}, {"type": "9E", "data": "02 03 97"},
+    {"type": "A0", "data": "02 21 16"}, {"type": "A2", "data": "02 03 1F"},
+    {"type": "A4", "data": "02 00 37"}, {"type": "E8", "data": "02 64 73"},
+    {"type": "A6", "data": "02 14"}, {"type": "A8", "data": "02 09 C4"},
+    {"type": "AA", "data": "02 01 2C"}, {"type": "AC", "data": "02 50 64"},
+    {"type": "B2", "data": "02 00 DF 50 36"}, {"type": "B4", "data": "02 00 DF 50 36"},
+    {"type": "18", "data": "02 FF 00"},
+]
+
 DEFAULT_RULES = {
-    "_note": "Hex strings. 'reply' entries: when the CB1 sends type 'on', the simulator sends "
-             "each frame in 'send' (type, data). Fill in from a real power-up capture.",
-    "announce": [{"type": "FA", "data": "00"}, {"type": "FA", "data": "00"}, {"type": "FA", "data": "00"}],
+    "_note": "Hex strings, from a real CB1 + CLVK2020 capture (27 Dec 2026). 'reply': when the CB1 "
+             "sends type 'on' (and, if given, first payload byte 'req'), the simulator sends each "
+             "frame in 'send'. Values are big-endian. Data byte 0 is the address mask (02 = CB1, 7F = all).",
+    "announce": [{"type": "FA", "data": "00"}, {"type": "5A", "data": "7F"},
+                 {"type": "48", "data": "7F CA 20"}],
     "reply": [
-        {"on": "FA", "send": [{"type": "FA", "data": "00"}], "why": "seen from the real CLV at boot"}
+        {"on": "42", "send": CFG, "why": "laser on: CLV answers with its configuration"},
+        {"on": "4E", "send": [{"type": "52", "data": "02"}], "why": "shutter close -> closed"},
+        {"on": "0A", "send": [{"type": "0C", "data": "02"}], "why": "seen after 0Ah every time"},
+        {"on": "64", "req": "18", "send": [{"type": "18", "data": "02 FF 00"}], "why": "status bits"},
+        {"on": "64", "req": "F2", "send": [{"type": "F2", "data": "02 32 30 32 30 00 17"}], "why": "firmware ID '2020'"},
+        {"on": "64", "req": "F4", "send": [{"type": "F4", "data": "02 8F 40"}], "why": "unknown item F4h"},
     ],
-    "keepalive": {"enabled": False, "interval_ms": 1000, "type": "FA", "data": "00"},
+    "keepalive": {"enabled": True, "interval_ms": 585, "type": "FA", "data": "7F"},
     "fault_presets": [
-        {"name": "1361h coolant flow", "type": "48", "data": "40 61 13"},
-        {"name": "1350h water level", "type": "48", "data": "40 50 13"},
-        {"name": "A405h emergency stop", "type": "48", "data": "40 05 A4"},
-        {"name": "2301h mains voltage", "type": "48", "data": "40 01 23"},
+        {"name": "1361h coolant flow", "type": "48", "data": "7F 13 61"},
+        {"name": "1350h water level", "type": "48", "data": "7F 13 50"},
+        {"name": "A405h emergency stop", "type": "48", "data": "7F A4 05"},
+        {"name": "CA20h (seen at CLV boot)", "type": "48", "data": "7F CA 20"},
+        {"name": "2301h mains voltage", "type": "48", "data": "7F 23 01"},
     ],
-    "_fault_note": "Fault frame layout is a guess (mask 40h, code little-endian) until a capture confirms it.",
+    "_fault_note": "Fault frame: mask 7F, code big-endian. Confirmed from a real 1361h capture.",
 }
 
 
@@ -93,9 +113,13 @@ def describe(t, data):
     if t == 0x64 and pay:
         s += f"  requests {pay[0]:02X}h {TYPES.get(pay[0], '')}"
     elif t == 0x48 and len(pay) >= 2:
-        s += f"  code {int.from_bytes(pay[:2], 'little'):04X}h"
-    elif len(pay) in (2, 3):
-        s += f"  value {int.from_bytes(pay, 'little')}"
+        s += f"  code {int.from_bytes(pay[:2], 'big'):04X}h"
+    elif t in (0xE8, 0xAC) and len(pay) == 2:
+        s += f"  {pay[0]} % / {pay[1]} %"
+    elif t == 0xF2 and len(pay) >= 4:
+        s += f"  firmware '{pay[:4].decode('latin-1')}' rev {pay[4:].hex()}"
+    elif len(pay) in (2, 4):
+        s += f"  value {int.from_bytes(pay, 'big')}"
     elif pay:
         s += "  " + pay.hex(" ")
     return s.strip()
@@ -186,7 +210,8 @@ class Bench:
             return
         for r in self.rules.get("reply", []):
             try:
-                if int(r["on"], 16) == t:
+                if int(r["on"], 16) == t and (
+                        "req" not in r or (len(data) > 1 and data[1] == int(r["req"], 16))):
                     for f in r.get("send", []):
                         self.send(int(f["type"], 16), hexbytes(f["data"]))
             except (KeyError, ValueError):
@@ -363,8 +388,8 @@ def demo_loop(bench):
     bench.tx_enabled = True
     bench.note("demo mode: no adapter, frames are simulated")
     bench.announce()
-    script = [(0xFA, "41"), (0x42, "41"), (0x22, "41 10 27"), (0x24, "41 20 4e"), (0x28, "41 b8 0b"),
-              (0x20, "41 e8 03"), (0x26, "41 01 00"), (0x1E, "41 10 27 00"), (0x14, "41"), (0x56, "41"), (0x4E, "41")]
+    script = [(0xFA, "41"), (0x42, "41"), (0x4E, "41"), (0x0A, "41"), (0x42, "41"),
+              (0xF8, "01 01"), (0x64, "01 18"), (0x64, "01 F2"), (0x64, "01 F4"), (0x56, "FF")]
     i = 0
     while True:
         t, d = script[i % len(script)]

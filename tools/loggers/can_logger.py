@@ -4,7 +4,7 @@ CAN logger for the Haas/Trumpf HL laser bus (CB1 <-> CLV power supply).
 Haas framing (decoded from the CB1 and CLVK 2020 firmware):
   11-bit ID = message type * 8 + sender node (0-7)
   data[0]   = destination bitmask (bit n = node n, FF = all)
-  data[1..] = payload, 16-bit values little-endian
+  data[1..] = payload, 16-bit values big-endian (high byte first; confirmed against the CLV EEPROM screen)
   CB1 = node 6 (mask 40h), power supply = node 0 (mask 01h)
 
 Writes logs/can_<date-time>.csv (raw) and .log (decoded).
@@ -47,18 +47,18 @@ TYPES = {
     0x22: "PAR field EF06 x500", 0x24: "PAR field EF07 x500",
     0x26: "PAR pulse count", 0x28: "PAR peak power W",
     0x3C: "reset counters?", 0x3E: "?", 0x40: "laser off?", 0x42: "laser on?",
-    0x48: "fault/warning code", 0x4A: "release assignment?", 0x4C: "request assignment?",
-    0x4E: "shutter close?", 0x50: "shutter open?", 0x52: "shutter closed reply?",
+    0x48: "fault/warning code (big-endian)", 0x4A: "release assignment?", 0x4C: "request assignment?",
+    0x4E: "shutter close?", 0x50: "shutter open?", 0x52: "shutter closed reply (to 4Eh)",
     0x54: "shutter open reply?", 0x56: "fault acknowledge?", 0x58: "?",
-    0x5A: "?", 0x64: "data request", 0x18: "laser status bits",
-    0x98: "PulsVrl us", 0x9A: "L_100 W", 0x9C: "PQL_100 W", 0x9E: "PL_MAX kW",
-    0xA0: "WL_100 J", 0xA2: "PL_100 kW", 0xA4: "P_SCHW kW", 0xA8: "L_PQL_100 W",
-    0xAA: "L_MIN W", 0xB2: "counters block", 0xBC: "lamp limit (x1000 pulses)?",
+    0x5A: "supply status/announce?", 0x64: "data request", 0x18: "laser status bits",
+    0x98: "PulsVrl? (150)", 0x9A: "L_100 W", 0x9C: "PQL_100 W", 0x9E: "PL_MAX kW",
+    0xA0: "WL_100 J", 0xA2: "PL_100 kW", 0xA4: "P_SCHW kW", 0xA6: "pump power check limit", 0xA8: "L_PQL_100 W", 0xAC: "PQL_LOW / PQL_HIGH %",
+    0xAA: "L_MIN W", 0xB2: "pulse counter?", 0xB4: "pulse counter copy?", 0xF2: "firmware ID", 0x0C: "reply to 0Ah", 0xBC: "lamp limit (x1000 pulses)?",
     0xC8: "U_ZWK V", 0xCA: "U_SOLLgrIST V", 0xCC: "U_ELKO_G V", 0xCE: "Z_TIME_A s",
     0xD0: "U_BOOST_A V", 0xD2: "U_ZK_A_MAX V", 0xD4: "U_L_A_500 V",
     0xD6: "MP_SOLL kW", 0xD8: "MP_ST11 kW", 0xDA: "MP_ST12 kW",
     0xDC: "U_P_PULS kW", 0xDE: "U_E_PDEND V", 0xE0: "W_PULS_CLV J",
-    0xE4: "PQL_P_CLV %", 0xE8: "lamp factor?", 0xF4: "?", 0xF8: "mode flag?",
+    0xE4: "PQL_P_CLV %", 0xE8: "LF_AKT % / LF_MAX %", 0xF4: "?", 0xF8: "mode flag?",
     0xFA: "keep-alive",
 }
 
@@ -176,10 +176,16 @@ def decode(msg):
     pay = d[1:]
     if t == 0x64 and pay:
         s += f"  requests {pay[0]:02X}h ({TYPES.get(pay[0], '')})"
+    elif t == 0x48 and len(pay) >= 2:
+        s += f"  code {int.from_bytes(pay[:2], 'big'):04X}h"
+    elif t in (0xE8, 0xAC) and len(pay) == 2:
+        s += f"  {pay[0]} % / {pay[1]} %"
+    elif t == 0xF2 and len(pay) >= 4:
+        s += f"  firmware '{pay[:4].decode('latin-1')}' rev {pay[4:].hex()}"
     elif len(pay) == 2:
-        s += f"  value {int.from_bytes(pay, 'little')}"
-    elif len(pay) == 3:
-        s += f"  value {int.from_bytes(pay, 'little')}"
+        s += f"  value {int.from_bytes(pay, 'big')}"
+    elif len(pay) == 4:
+        s += f"  value {int.from_bytes(pay, 'big')}"
     elif pay:
         s += f"  payload {pay.hex(' ')}"
     return s + (f"  [{name}]" if name else "")
