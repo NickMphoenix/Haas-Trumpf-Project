@@ -39,6 +39,7 @@ Install Python 3 and tick "Add Python to PATH". Each `.bat` installs what it nee
 
 - `1_CB1_serial_console.bat`: CB1 (or CLV) service port, 2400 8N1, interactive. The CB1/CLV menus are drawn with VT100 cursor codes; the logger passes them to Windows Terminal and writes a clean screen copy to the `_en.txt` log. Press Ctrl-V then Enter during boot for the `HAAS>` menu. F5 toggles the English translation; the translated log is saved as `_en.txt`.
 - `2_SM300_panel_tap.bat`: passive tap of the SM300 CNC panel link, 9600 8N1.
+- `4_CAN_bench.bat`: live **status page** in the browser (http://127.0.0.1:8088) and a **power-supply simulator** for bench-testing a CB1. Monitor mode is listen-only; simulate mode transmits as the supply (node 0) and refuses to run if it hears a real supply. Replies are set in `bench_rules.json`.
 - `3_CAN_logger.bat`: CAN bus, **listen-only**, 200 kbit/s. Needs a CANable 2.0 / RH-02 PRO flashed with candleLight, with the WinUSB driver installed through Zadig.
 
 ### Disassembler (Linux, macOS, WSL)
