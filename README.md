@@ -18,6 +18,7 @@ every listing from a ROM you have read from your own machine.
 | `docs/firmware-internals.md` | How the CB1 (cb22934) and power-supply controller (CLVK2021) firmware works: memory maps, interrupts, boot, CAN, firing chain, parameter sets, faults, service menus |
 | `docs/firmware-reference.md` | Reference: CAN messages, fault meanings, EEPROM switches and constants, parameter-set download, CLVK2020 vs 2021, CLV EEPROM layout |
 | `docs/power-up-and-safety-chain.md` | How the machine switches on, the E-stop chain, the supply's start circuit (SUN4 X15), what a safety PLC must replace, bench results, CLV EEPROM constants |
+| `docs/drawing-index.md` | Index of the Haas/Trumpf service drawings (drawing numbers and what each sheet shows); drawings not included |
 | `docs/cb1-service-cheat-sheet.md` | Symptom → cause → fix for the CB1, the serial service console, replacement parts, reflashing |
 | `maps/routine_map.csv` | All 551 routines of cb22934 and both CLVK2021 banks: address, name, one-line summary, size, callers, calls. The `Source` column says whether a summary was hand-checked or generated |
 | `maps/clv_fault_codes.csv` | The 125 fault codes the CLV raises, with the routines that raise them |
