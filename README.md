@@ -17,6 +17,7 @@ every listing from a ROM you have read from your own machine.
 | --- | --- |
 | `docs/firmware-internals.md` | How the CB1 (cb22934) and power-supply controller (CLVK2021) firmware works: memory maps, interrupts, boot, CAN, firing chain, parameter sets, faults, service menus |
 | `docs/firmware-reference.md` | Reference: CAN messages, fault meanings, EEPROM switches and constants, parameter-set download, CLVK2020 vs 2021, CLV EEPROM layout |
+| `docs/power-up-and-safety-chain.md` | How the machine switches on, the E-stop chain, the supply's start circuit (SUN4 X15), what a safety PLC must replace, bench results, CLV EEPROM constants |
 | `docs/cb1-service-cheat-sheet.md` | Symptom → cause → fix for the CB1, the serial service console, replacement parts, reflashing |
 | `maps/routine_map.csv` | All 551 routines of cb22934 and both CLVK2021 banks: address, name, one-line summary, size, callers, calls. The `Source` column says whether a summary was hand-checked or generated |
 | `maps/clv_fault_codes.csv` | The 125 fault codes the CLV raises, with the routines that raise them |
@@ -36,7 +37,7 @@ every listing from a ROM you have read from your own machine.
 
 Install Python 3 and tick "Add Python to PATH". Each `.bat` installs what it needs.
 
-- `1_CB1_serial_console.bat`: CB1 service port X4, 2400 8N1, interactive. Press Ctrl-V then Enter during boot for the `HAAS>` menu. F5 toggles the English translation; the translated log is saved as `_en.txt`.
+- `1_CB1_serial_console.bat`: CB1 (or CLV) service port, 2400 8N1, interactive. The CB1/CLV menus are drawn with VT100 cursor codes; the logger passes them to Windows Terminal and writes a clean screen copy to the `_en.txt` log. Press Ctrl-V then Enter during boot for the `HAAS>` menu. F5 toggles the English translation; the translated log is saved as `_en.txt`.
 - `2_SM300_panel_tap.bat`: passive tap of the SM300 CNC panel link, 9600 8N1.
 - `3_CAN_logger.bat`: CAN bus, **listen-only**, 200 kbit/s. Needs a CANable 2.0 / RH-02 PRO flashed with candleLight, with the WinUSB driver installed through Zadig.
 

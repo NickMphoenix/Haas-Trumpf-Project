@@ -152,7 +152,7 @@ all pass
 
 **Selecting a set.** `sub_68EF` checks the requested set number against a lower and an upper limit held at FCDCh/FCDDh (FCD7h+5/+6); these come from the EEPROM block “Konstanten Blendschutz, Sprache, Parametergrenzen” (menu 1.4). `sub_690C` then copies the set into four working records in internal RAM at FCDEh, FCE8h, FCF2h and FD03h. The LCD screens and the CAN download read from those records. A field holding FFFFh is treated as not programmed.
 
-**Checks before download (`sub_E76A`).** The first byte of the working record is tested before anything is sent. FFh raises EF51h and FEh raises EF50h. Both mean the set is empty or was never stored, and in either case nothing goes out on the CAN bus.
+**Checks before download (`sub_E76A`).** Before anything is sent, the routine tests the fume-extraction air-flow sensor status. A status of FFh raises EF51h and FEh raises EF50h, and in either case nothing goes out on the CAN bus. The service manual confirms what these mean: EF50h is the air-flow reading still below its threshold one minute after switch-on (extractor off, filter blocked or sensor faulty), and EF51h is a reading above 490 (sensor NTC missing or faulty). The sensor is U\_NTC\_ABS on X7.4 (“ABS” stands for Absaugung, extraction). **Without the SB, an unconnected air-flow sensor can block every start.**
 
 **EEPROM switches and constants.** The CB1 keeps its switches and constants in its own EEPROM, which is checked at boot (`sub_63BA`). At run time they sit in the FE7xh bit area tested all over the code; for example, FE76h.4 changes which code a bad set gives and FE76h.6 changes how PULS\_SCH is treated. The names, meanings and defaults of every switch and constant are in the reference doc and are not repeated here. They are edited from menus 1.1–1.8 (section 8).
 
@@ -167,9 +167,11 @@ all pass
 | Code | Raised by | What it means |
 | --- | --- | --- |
 | C010h | ROM checksum, boot | EPROM sum wrong |
-| EF40h, EF41h | Battery RAM check, boot | Parameter store checksum wrong |
-| EF20h | Interrupt 02h (`int_47CA`) | Likely power fail / NMI |
-| EF50h, EF51h | `sub_E76A` | Selected set empty (FEh / FFh) |
+| EF40h, EF41h | Battery RAM check, boot | Parameter store checksum wrong; RAM backup failed (manual: “RAM buffering defective”) |
+| EF20h | Interrupt 02h (`int_47CA`) | Voltage dip: NMI became active (confirmed by manual) |
+| EF11h | Command handling | Command buffer full: software error or poor keyboard connection (manual) |
+| EF50h, EF51h | `sub_E76A` | Fume-extraction air-flow sensor: too low after 1 min / above 490, NTC missing (manual) |
+| EFFFh | Off sequence | Off key pressed but the supply did not switch off: the SB stop relay didn’t drop (manual) |
 | EE01h–EE0Fh | Start interlock chain | Start refused (section 6) |
 | EE0Ah | Start interlock chain | Laser not assigned |
 | EE10h | `sub_7756` | Pulsing stopped |

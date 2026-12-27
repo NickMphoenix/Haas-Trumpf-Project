@@ -17,6 +17,18 @@ import re
 
 # ---------------------------------------------------------------- phrases (exact text)
 PHRASES = {
+    # 1.2 other switches (switch descriptions)
+    "all Hauptmen.punkte durch den Fuss-Sch. selektierbar": "all main menu items selectable with the foot switch",
+    "alle Hauptmen.punkte durch den Fuss-Sch. selektierbar": "all main menu items selectable with the foot switch",
+    "Hauptmen.punkte durch den Fuss-Sch. selektierbar": "main menu items selectable with the foot switch",
+    "Betrieb ohne VG": "operation without VG",
+    "Pulspakete erlaubt": "pulse packets allowed",
+    "Pulspakete allowed": "pulse packets allowed",
+    "Parallelschnittstelle aktiviert": "parallel interface activated",
+    "Parallelschnittstelle activated": "parallel interface activated",
+    "Hauptverschluss im System": "main shutter in system",
+    "EEProm wurde initialisiert!": "EEPROM was initialised!",
+    "EEProm was initialised!": "EEPROM was initialised!",
     # navigation and prompts
     "Zurueck zum Menue": "Back to menu",
     "zurueck zum Hauptprogramm": "back to main program",
@@ -243,10 +255,13 @@ def _word(m):
 
 def translate(text):
     """Translate one chunk of console text (no control characters inside)."""
+    done = []                                   # phrase results are not translated again
     for de, en in _PHRASES:
         if de in text:
-            text = text.replace(de, en)
-    return _WORD.sub(_word, text)
+            text = text.replace(de, "\ue000%d\ue001" % len(done))
+            done.append(en)
+    text = _WORD.sub(_word, text)
+    return re.sub("\ue000(\\d+)\ue001", lambda m: done[int(m.group(1))], text)
 
 
 if __name__ == "__main__":

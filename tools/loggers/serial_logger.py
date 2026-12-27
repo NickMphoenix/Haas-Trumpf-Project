@@ -50,14 +50,32 @@ except ImportError:  # de_en.py missing: show the original text
     def translate(text):
         return text
 
-_CTRL = re.compile(r"([\x00-\x1f\x7f-\xff])")
+_CSI = re.compile(r"\x1b\[[0-9;?]*[@-~]")          # VT100 control sequence, e.g. ESC[8;7H
+_TOKEN = re.compile(r"(\x1b\[[0-9;?]*[@-~]|[\x00-\x1f\x7f])")
+
+
+def enable_vt():
+    """Let the Windows console interpret VT100 codes (cursor moves, clear screen)."""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.GetStdHandle(-11)
+        mode = ctypes.c_uint32()
+        if k.GetConsoleMode(h, ctypes.byref(mode)):
+            k.SetConsoleMode(h, mode.value | 0x0004)   # ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    except Exception:
+        pass
 
 
 class StreamTranslator:
     """Buffers console text so words split across serial reads are translated whole.
 
-    Text is released at control characters (CR, LF, ESC ...) or when the buffer gets long;
-    flush() releases whatever is left (called after a short pause in the data)."""
+    The CB1 draws its menus with VT100 codes (ESC[row;colH ...). Those codes are kept
+    whole and passed to the console untouched, so Windows Terminal draws the screen;
+    only the text between them is translated. Text is released at line ends and after
+    complete codes; flush() releases whatever is left (called after a pause in the data)."""
 
     def __init__(self, enabled=True):
         self.enabled = enabled
@@ -65,18 +83,31 @@ class StreamTranslator:
 
     def _render(self, s):
         out = []
-        for part in _CTRL.split(s):
+        for part in _TOKEN.split(s):
             if not part:
                 continue
-            if len(part) == 1 and _CTRL.match(part):
-                out.append(part if part in "\r\n\t" else "<%02X>" % ord(part))
+            if _TOKEN.fullmatch(part):
+                if part.startswith("\x1b") or part in "\r\n\t\x08\x07":
+                    out.append(part)
+                # other control bytes are dropped from the display
             else:
                 out.append(translate(part) if self.enabled else part)
         return "".join(out)
 
+    def _cut(self):
+        cut = -1
+        for m in _CSI.finditer(self.pend):
+            cut = m.end() - 1
+        nl = max(self.pend.rfind("\r"), self.pend.rfind("\n"))
+        cut = max(cut, nl)
+        esc = self.pend.rfind("\x1b")
+        if esc > cut and not _CSI.match(self.pend, esc):   # code still arriving: keep it back
+            cut = min(cut, esc - 1) if cut >= 0 else -1
+        return cut
+
     def feed(self, b):
         self.pend += b.decode("latin-1")
-        cut = max(self.pend.rfind(c) for c in "\r\n\x1b")
+        cut = self._cut()
         if cut < 0 and len(self.pend) < 160:
             return ""
         if cut < 0:
@@ -87,6 +118,72 @@ class StreamTranslator:
     def flush(self):
         done, self.pend = self.pend, ""
         return self._render(done) if done else ""
+
+
+class TextScreen:
+    """A small 24x80 VT100 screen used to turn the CB1's drawn menus into plain text lines
+    for the _en.txt log. Lines go to the file when they scroll off, when the screen is
+    cleared, and at the end."""
+
+    ROWS, COLS = 24, 80
+
+    def __init__(self, out):
+        self.out = out
+        self.clear_grid()
+
+    def clear_grid(self):
+        self.g = [[" "] * self.COLS for _ in range(self.ROWS)]
+        self.r = self.c = 0
+        self.dirty = False
+
+    def dump(self):
+        if self.dirty:
+            lines = ["".join(row).rstrip() for row in self.g]
+            while lines and not lines[-1]:
+                lines.pop()
+            self.out.write("\n".join(lines) + "\n")
+        self.clear_grid()
+
+    def _newline(self):
+        self.c = 0
+        if self.r < self.ROWS - 1:
+            self.r += 1
+        else:
+            line = "".join(self.g.pop(0)).rstrip()
+            self.out.write(line + "\n")
+            self.g.append([" "] * self.COLS)
+
+    def write(self, s):
+        for part in _TOKEN.split(s):
+            if not part:
+                continue
+            if part.startswith("\x1b["):
+                args, cmd = part[2:-1], part[-1]
+                nums = [int(x) if x.isdigit() else 0 for x in args.split(";")] if args else []
+                if cmd in "Hf":
+                    row = (nums[0] if nums and nums[0] else 1) - 1
+                    col = (nums[1] if len(nums) > 1 and nums[1] else 1) - 1
+                    self.r, self.c = min(row, self.ROWS - 1), min(col, self.COLS - 1)
+                elif cmd == "J":
+                    self.dump()                      # screen cleared: keep what was on it
+                elif cmd == "K":
+                    for x in range(self.c, self.COLS):
+                        self.g[self.r][x] = " "
+            elif part == "\n":
+                self._newline()
+            elif part == "\r":
+                self.c = 0
+            elif part == "\x08":
+                self.c = max(0, self.c - 1)
+            elif len(part) == 1 and ord(part) < 32:
+                continue
+            else:
+                for ch in part:
+                    if self.c >= self.COLS:
+                        self._newline()
+                    self.g[self.r][self.c] = ch
+                    self.c += 1
+                    self.dirty = True
 
 
 def now():
@@ -126,14 +223,23 @@ class Logger:
         self.lock = threading.Lock()
         self.en = open(self.base + "_en.txt", "a", encoding="utf-8", buffering=1)
         self.en_tr = {}
+        self.en_scr = {}
 
     def english(self, name, b=None):
         """Write the translated console text (b=None: flush after a pause)."""
         with self.lock:
             tr = self.en_tr.setdefault(name, StreamTranslator(True))
+            scr = self.en_scr.setdefault(name, TextScreen(self.en))
             txt = tr.flush() if b is None else tr.feed(b)
             if txt:
-                self.en.write(txt.replace("\r\n", "\n").replace("\r", "\n"))
+                scr.write(txt)
+
+    def close_english(self):
+        with self.lock:
+            for name, tr in self.en_tr.items():
+                scr = self.en_scr.setdefault(name, TextScreen(self.en))
+                scr.write(tr.flush())
+                scr.dump()
 
     def note(self, text):
         with self.lock:
@@ -321,6 +427,7 @@ def main():
     ap.add_argument("--label", default="serial")
     ap.add_argument("--interactive", action="store_true")
     a = ap.parse_args()
+    enable_vt()
     if not a.ports:
         ask_settings(a)
 
@@ -348,6 +455,7 @@ def main():
         ln.port.close()
     for ln in links:
         logger.english(ln.name)
+    logger.close_english()
     print("\nSaved:", logger.base + ".log", "and", logger.base + "_en.txt")
 
 

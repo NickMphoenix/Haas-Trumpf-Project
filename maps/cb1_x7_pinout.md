@@ -19,10 +19,10 @@ From the schematics and checked on the bench. `*` marks an active-low signal.
 | 12 | *LATCH_A1-8 | Latch, SB outputs 1–8 |
 | 5, 24, 6, 25, 7, 26, 8, 27 | DATA7 … DATA0 | 8-bit SB data bus, in that order |
 | 9 | *SERVO_IMPULS | Motorised defocus: RC-servo-style pulses, 0.5–2.05 ms |
-| 17 | NA_HIN | Emergency-stop loop, out |
-| 19 | NA_RUECK | Emergency-stop loop, return |
-| 16 | EIN_1 | |
-| 35 | EIN_2 | |
+| 17 | NA_HIN | Panel E-stop contact, out. Dry contact routed straight through |
+| 19 | NA_RUECK | Panel E-stop contact, return |
+| 16 | EIN_HIN | Panel ON contact, out (CB1 sheet 2). Dry contact routed straight through |
+| 35 | EIN_RUECK | Panel ON contact, return |
 | 15 | TXD | |
 | 34 | RXD | |
 | 4 | U_NTC_ABS | Analogue |
@@ -35,10 +35,10 @@ From the schematics and checked on the bench. `*` marks an active-low signal.
 | 1 | CAN_H |
 | 2 | CAN_L |
 | 9, 10 | CAN_GND |
-| 7 | NETZ_EIN |
-| 13 | NA_1.1 |
-| 4 | NA_2 |
-| 14 | LNL |
+| 7 | NETZ_EIN (24 V AC start pulse, = supply SUN4 X15.8) |
+| 13 | NA_1.1 (E-stop chain out, = SUN4 X15.7) |
+| 4 | NA_2 (E-stop chain return, = SUN4 X15.6 NETZ_ON) |
+| 14 | LNL (laser warning lamp feed, = SUN4 X15.5) |
 | 8 / 15 | +24V AC / 0V AC |
 | 12 / 11 | +24V_LG / 0VDC |
 | 6 / 5 | SPULE_V1 / SPULE_V2 |
@@ -53,3 +53,5 @@ The X15 outputs come from N1 (UDN2987A), which is powered from +24V_INTERN. Swit
 Test points: P2 (+) / P1 (−) for the output rail, P3 = +24 V, P4 = GND. V2 is an ITA25B TVS array.
 
 If K2 (the coil that powers up the CNC control) gets no 24 V and nothing feeds X15.1/X15.14, S1 is probably in EXTERN. The likely feed for K2 is X15.22, LASER_IST_EIN.
+
+See `docs/power-up-and-safety-chain.md` for the full start circuit.
