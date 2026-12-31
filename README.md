@@ -25,12 +25,15 @@ every listing from a ROM you have read from your own machine.
 | `maps/cb1_x7_pinout.md` | CB1 X7 / SB X14 (DB37) and SB X18 (DB15) pin maps |
 | `tools/loggers/` | Windows serial logger (with German → English translation) and listen-only CAN logger for a candleLight / CANable adapter |
 | `tools/disasm/` | 78K/III flow-following disassembler and listing analyser |
+| `tools/loggers/hl_can_bench.py` | CAN bench app with a browser status page: monitor, or simulate the supply (CLVK2020 handshake) for a bench CB1 |
+| `hardware/cb1-clv-adapter/` | SB replacement board: CB1 ↔ supply with terminals for E-stop, start (mains on) and fire. Gerbers, KiCad schematic and board, BOM |
 
 ## Hardware covered
 
 - **CB1 operator terminal:** NEC µPD78323 (78K/III), 27C512 EPROM, M48Z12 battery RAM, NM24C05 settings EEPROM, SJA1000 CAN.
 - **CLV power-supply controller:** 78K/III, 27C1001 EPROM in two 64 KB banks, 24C08 EEPROM (stored three times over), SJA1000 CAN.
 - **SB1 interface board** and the CAN link at 200 kbit/s.
+- **Running a CB1 and supply without the SB:** start circuit, E-stop loop, CLV pump/flow/temperature logic (`docs/power-up-and-safety-chain.md`) and a replacement board (`hardware/`).
 
 ## Tools
 
@@ -69,10 +72,12 @@ The disassembler core is a small part of MAME (BSD-3-Clause, see `tools/disasm/m
 - How the CLV turns the pulse period and duration into timer reloads (CAN capture plus a logic-analyser trace).
 - What each CB1 interlock flag is wired to (menu 2.3 input test).
 - Confirm that CLV port P8.4 drives A16 (the bank select).
+- Capture a real single shot (CB1-triggered) on CAN to document the firing sequence.
+- Which data bit carries \*FAULT_AUSG on the CB1 bus.
 
 Contributions and captures from other machines (HL504P, HL1004P, other firmware
 versions) are welcome. Please share findings and logs, not firmware images.
 
 ## License
 
-Code: MIT (`LICENSE`). Documentation: CC BY 4.0 (`LICENSE-docs.md`). The MAME disassembler core keeps its BSD-3-Clause license. Firmware images and other Haas/Trumpf material are not covered; see `LICENSE-docs.md`.
+Code: MIT (`LICENSE`). Documentation and the `hardware/` design files: CC BY 4.0 (`LICENSE-docs.md`). The MAME disassembler core keeps its BSD-3-Clause license. Firmware images and other Haas/Trumpf material are not covered; see `LICENSE-docs.md`.

@@ -32,17 +32,27 @@ CLV are all unpowered.
 The DB15 cable from SB X18 lands on the 14-pin COMBICON **X15** of the SUN4 board in the
 supply ("Signalumsetzung Netzversorgung, SUN4 f. 124P/MS"):
 
-| SB X18 / WAGO pin | Signal | SUN4 X15 |
+Measured by ringing out the cable end to the SUN4 (27 Dec 2026). Pin numbers are **D-sub pin
+numbers**: some DB15 breakout boards label their terminals in ribbon/IDC order (D-sub k = label
+2k−1, D-sub 8+k = label 2k), which puts jumpers on the wrong pins.
+
+| SB X18 D-sub pin | Signal | SUN4 X15 |
 | --- | --- | --- |
 | 8 | +24V_AC | X15.9 |
 | 15 | 0V_AC | X15.10 |
 | 7 | NETZ_EIN | X15.8 |
-| 13 | NA_1.1 | X15.7 (joined to X15.8 on the board) |
-| 4 | NA_2 | X15.6 **NETZ_ON** |
+| 13 | NA_1.1 side | X15.6 **NETZ_ON** |
+| 4 | NA_2 | X15.7 (joined to X15.8 on the board) |
 | 14 | LNL | X15.5 LASERWARNLAMPE |
-| 1 / 2 / 9, 10 | CAN_H / CAN_L / CAN_GND | X15.3 / X15.1 / X15.2, X15.4 |
+| 1 / 2 / 9 / 10 | CAN_H / CAN_L / CAN_GND1 / CAN_GND2 | X15.3 / X15.1 / X15.4 / X15.2 |
 | 12 / 11 | +24V_LG / 0VDC | X15.11 / X15.14 (+24V_NV/1, GND_NV) |
 | 6 / 5 | SPULE_V1 / SPULE_V2 | X15.12 / X15.13 |
+
+(An earlier version of this table had 13 and 4 swapped. For a 13–4 link it makes no difference.)
+CR1 coil (Siemens 3RT1016, 24 V AC): A1 → X15.6 measures 0 Ω, A1 → X15.9 12 Ω.
+
+**Start jumpers (D-sub pins):** link 13–4 (E-stop loop), touch 7–8 briefly (start).
+Directly on SUN4 X15: link 6–7, touch 9–8.
 
 The drawing shows the circuit it expects on X15 as one series loop:
 
@@ -168,6 +178,55 @@ Meanings are inferred from names and units.
 | E101 EF51 | Air-flow reading above 490: sensor NTC missing or faulty |
 | E101 EFFF | Off key pressed but the supply did not switch off: SB stop relay didn't drop |
 | E101 A405 | Emergency stop (reported with the supply up but the E-stop chain open) |
-| E001 1361 | Laser coolant flow fault (CLV) |
+| E101 2000 | Parallel interface reports a short circuit or overload on its outputs (\*FAULT_AUSG). Not clearable with RESET. Without an SB this bit floats: set parallelIF = 0 in CB1 menu 1.2 |
+| E001 1360h / 1361h / 1362h | Laser coolant flow (CLV), see section 10 |
+| E001 1323h | Coolant undertemperature (CLV), see section 10 |
+| E001 CA20h | Warning at every CLV boot: cooling state machine started, water not yet at temperature. CA22h = temperature OK |
+| E001 A405h | Emergency stop: NETZ_ON missing, e.g. after the CLV output test released \*SH_NA_SCHUETZ |
 
 The prefix appears to show the source: E101 from the CB1, E001 from the CLV.
+
+## 10. Bench session 27–31 Dec 2026: what the CLV does after mains-on
+
+**I/O ports (CLVK2020, from the firmware).** The CLV reads and drives PCF8574 I²C port
+expanders. The menu names "D2.4" etc. are the chip's pin numbers (pin 4 = P0 … pin 7 = P3,
+pin 9 = P4 … pin 12 = P7).
+
+| Port | I²C addr | RAM copy | Bits |
+| --- | --- | --- | --- |
+| D2 inputs ("Port 0") | 40h | FE52h | 0 \*DF_OK (flow), 1 \*NIV_OK (level), 2 \*LLK_OK, 3 \*LLK_SS_DEF, 4 \*NSZU_AKTIV, 5 \*NSAUF_AKTIV, 6 \*NS_DURCHG_ZVW, 7 \*NS_UMLENK_ZVW |
+| D1 outputs ("Port 1") | 42h | FE53h | 0 MVSK, 1 MVSQ, 2 **\*PUMPE_EIN** (X2.2), 3 warning lamp, 4 Drehmagnet, 5 DM_V1, 6 DM_V2, 7 **\*SH_NA_SCHUETZ** (CR1 hold). Active-low; boot value 7Fh = only the CR1 hold on |
+
+**The CLV switches the pump itself.** \*PUMPE_EIN turns on in the cooling routine (bank 1,
+≈8C07h–8D87h) right after boot, in the same step that raises warning CA20h and loads the
+flow grace timer. On any fault, the shutdown routine turns every D1 output off except the
+warning lamp and the CR1 hold, so **CR1 stays in while the pump stops.**
+
+**Flow check (bank 1, 7240h–72D7h).** While \*DF_OK reads OK, a debounce counter (FD35h) is
+reloaded from FC44h; while it reads "no flow" it counts down. On timeout:
+- during the start-up grace period (FD39h, loaded from FC45h): 1360h if FE53h.2 is set,
+  otherwise a "flow never came" flag (FE71h.6) is set;
+- after the grace period: **1362h** if that flag is set (flow never came up),
+  **1361h** if flow was there and then dropped out.
+
+**Cooling state machine (bank 1, C163h and 8C07h–8D87h).** It averages the coolant temperature
+reading and compares it with a window from the CLV settings (FCB5h/FCB7h/FCBDh/FCC1h).
+CA20h = running, below working temperature (sent at every boot); CA22h = temperature OK;
+below the lower limit for FC47h cycles = **1323h undertemperature**; too warm = 1326h.
+The lower limit is normally there to keep the rod and optics above the dew point. Warm the
+water rather than lowering it.
+
+**The reboot loop seen on 27 Dec.** Flow fault, then the CB1 retries "laser on" (0Ah → 42h)
+about every 3.5 s and shows SYSTEM FAULT each time (the pulsing reset light). After 3–4
+retries the CB1 sends **56h to all nodes**, and the CLV restarts 4.9 s later. A CLV restart
+releases the CR1 hold. Venting the pump cleared it.
+
+**Other observations**
+- Leaving the CLV service console restarts the CLV (CR1 drops). Stepping the 6.1 output
+  test onto \*SH_NA_SCHUETZ drops CR1 → A405h.
+- CB1 X7 pins 14 (P_START) and 13 (PULS_SCH) idle at about 0 V: active-high inputs.
+- With parallelIF = 0 in CB1 menu 1.2, the CB1 runs without an SB and E101 2000 goes away.
+- Don't set the CLV runtime flag "KUEHLUNG: ignore cooling and LLK faults": it would let
+  the supply fire lamps with no flow.
+
+Hardware: `hardware/cb1-clv-adapter/` is a board that replaces the SB for bench/PLC use.

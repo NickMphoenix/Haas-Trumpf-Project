@@ -1,7 +1,8 @@
 # Documentation license
 
-The documentation in this repository (`docs/`, `maps/` and the README) is
-© 2026 Nick McQuiston and is licensed under the
+The documentation in this repository (`docs/`, `maps/`, the README) and the
+hardware design files (`hardware/`) are
+© 2026 Nick McQuiston and are licensed under the
 **Creative Commons Attribution 4.0 International License (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
